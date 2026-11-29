@@ -1,6 +1,6 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-11-28T20:05:15.649Z",
+  "checkedAt": "2026-11-29T20:32:58.157Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
     "etag": "W/\"6b44e0ac4552ddd36aa551a9b24d23cf\"",
@@ -92,8 +92,8 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 33969,
-          "likes": 837
+          "downloads": 34133,
+          "likes": 840
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -104,35 +104,14 @@
       ],
       "changes": [
         {
-          "ts": "2026-11-27T21:18:31.701Z",
+          "ts": "2026-11-29T20:32:58.157Z",
           "slug": "mimo-v2-6-pro",
-          "field": "displayScore",
-          "from": 62.9,
-          "to": 63
-        },
-        {
-          "ts": "2026-11-27T21:18:31.701Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.agentic.gertLabs",
-          "from": 59.03,
-          "to": 58.87
-        },
-        {
-          "ts": "2026-11-27T21:18:31.701Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.external.stealthMark",
-          "from": 47.9,
-          "to": 46.3
-        },
-        {
-          "ts": "2026-11-27T21:18:31.701Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.sha",
-          "from": "a066ba0057192126bd5d255f37138265fc1a435e",
-          "to": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8"
+          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
+          "from": 837,
+          "to": 840
         }
       ],
-      "changedAt": "2026-11-27T21:18:31.701Z"
+      "changedAt": "2026-11-29T20:32:58.157Z"
     }
   ]
 }
