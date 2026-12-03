@@ -284,3 +284,11 @@
 {"ts":"2026-11-27T21:18:31.701Z","slug":"mimo-v2-6-pro","field":"benchmarks.external.stealthMark","from":47.9,"to":46.3}
 {"ts":"2026-11-27T21:18:31.701Z","slug":"mimo-v2-6-pro","field":"hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.sha","from":"a066ba0057192126bd5d255f37138265fc1a435e","to":"c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8"}
 {"ts":"2026-11-29T20:32:58.157Z","slug":"mimo-v2-6-pro","field":"hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes","from":837,"to":840}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"displayScore","from":63,"to":62.9}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"overallRank","from":44,"to":45}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"categoryRanks.agentic","from":27,"to":28}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"categoryRanks.coding","from":33,"to":34}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"benchmarks.agentic.gertLabs","from":58.87,"to":58.15}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"benchmarks.agentic.aaBriefcaseElo","from":1511,"to":1510}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"benchmarks.external.stealthMark","from":46.3,"to":45.9}
+{"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes","from":840,"to":814}
