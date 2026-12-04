@@ -1,12 +1,12 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-03T07:24:34.698Z",
+  "checkedAt": "2026-12-04T07:56:50.532Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"009bdb35fe89427bdcaa19bd731b0c4d\"",
-    "generatedAt": "2026-12-03T04:17:50.795Z",
-    "sourceLastUpdated": "December 2, 2026",
-    "totalModels": 1053,
+    "etag": "W/\"b1323599c44610aabe518a96c9d08b3c\"",
+    "generatedAt": "2026-12-04T03:55:55.275Z",
+    "sourceLastUpdated": "December 3, 2026",
+    "totalModels": 1055,
     "rankedModels": 216,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
@@ -21,13 +21,13 @@
       "releaseDate": "2026-09-22",
       "sourceType": "Open Weight",
       "evidenceStatus": "supported",
-      "displayScore": 62.9,
+      "displayScore": 62.8,
       "interval90": [
-        55.17,
-        70.55
+        55.11,
+        70.49
       ],
       "overallRank": 45,
-      "openRank": 9,
+      "openRank": 10,
       "categoryScores": {
         "agentic": 78.7,
         "coding": 65.1,
@@ -38,7 +38,7 @@
         "agentic": 28,
         "coding": 34,
         "reasoning": 62,
-        "multimodalGrounded": 40
+        "multimodalGrounded": 41
       },
       "benchmarks": {
         "agentic.gertLabs": 58.15,
@@ -54,7 +54,7 @@
         "agentic.cyberGym": 94,
         "agentic.exploitGym": 17.8,
         "agentic.gdpvalAaNormalized": 59.2,
-        "agentic.aaBriefcaseElo": 1510,
+        "agentic.aaBriefcaseElo": 1511,
         "agentic.aaAutomationBench": 58.6,
         "agentic.aaGdpPdf": 19.2,
         "agentic.aaTerminalBench4": 34.8,
@@ -92,7 +92,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 33861,
+          "downloads": 33873,
           "likes": 814
         },
         {
@@ -104,63 +104,35 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-03T07:24:34.698Z",
+          "ts": "2026-12-04T07:56:50.532Z",
           "slug": "mimo-v2-6-pro",
           "field": "displayScore",
-          "from": 63,
-          "to": 62.9
+          "from": 62.9,
+          "to": 62.8
         },
         {
-          "ts": "2026-12-03T07:24:34.698Z",
+          "ts": "2026-12-04T07:56:50.532Z",
           "slug": "mimo-v2-6-pro",
-          "field": "overallRank",
-          "from": 44,
-          "to": 45
+          "field": "openRank",
+          "from": 9,
+          "to": 10
         },
         {
-          "ts": "2026-12-03T07:24:34.698Z",
+          "ts": "2026-12-04T07:56:50.532Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.agentic",
-          "from": 27,
-          "to": 28
+          "field": "categoryRanks.multimodalGrounded",
+          "from": 40,
+          "to": 41
         },
         {
-          "ts": "2026-12-03T07:24:34.698Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.coding",
-          "from": 33,
-          "to": 34
-        },
-        {
-          "ts": "2026-12-03T07:24:34.698Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.agentic.gertLabs",
-          "from": 58.87,
-          "to": 58.15
-        },
-        {
-          "ts": "2026-12-03T07:24:34.698Z",
+          "ts": "2026-12-04T07:56:50.532Z",
           "slug": "mimo-v2-6-pro",
           "field": "benchmarks.agentic.aaBriefcaseElo",
-          "from": 1511,
-          "to": 1510
-        },
-        {
-          "ts": "2026-12-03T07:24:34.698Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.external.stealthMark",
-          "from": 46.3,
-          "to": 45.9
-        },
-        {
-          "ts": "2026-12-03T07:24:34.698Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 840,
-          "to": 814
+          "from": 1510,
+          "to": 1511
         }
       ],
-      "changedAt": "2026-12-03T07:24:34.698Z"
+      "changedAt": "2026-12-04T07:56:50.532Z"
     }
   ]
 }

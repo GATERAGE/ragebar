@@ -292,3 +292,7 @@
 {"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"benchmarks.agentic.aaBriefcaseElo","from":1511,"to":1510}
 {"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"benchmarks.external.stealthMark","from":46.3,"to":45.9}
 {"ts":"2026-12-03T07:24:34.698Z","slug":"mimo-v2-6-pro","field":"hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes","from":840,"to":814}
+{"ts":"2026-12-04T07:56:50.532Z","slug":"mimo-v2-6-pro","field":"displayScore","from":62.9,"to":62.8}
+{"ts":"2026-12-04T07:56:50.532Z","slug":"mimo-v2-6-pro","field":"openRank","from":9,"to":10}
+{"ts":"2026-12-04T07:56:50.532Z","slug":"mimo-v2-6-pro","field":"categoryRanks.multimodalGrounded","from":40,"to":41}
+{"ts":"2026-12-04T07:56:50.532Z","slug":"mimo-v2-6-pro","field":"benchmarks.agentic.aaBriefcaseElo","from":1510,"to":1511}
