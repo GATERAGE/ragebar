@@ -1,13 +1,13 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-04T07:56:50.532Z",
+  "checkedAt": "2026-12-04T20:52:08.043Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"b1323599c44610aabe518a96c9d08b3c\"",
-    "generatedAt": "2026-12-04T03:55:55.275Z",
-    "sourceLastUpdated": "December 3, 2026",
-    "totalModels": 1055,
-    "rankedModels": 216,
+    "etag": "W/\"60f21093682332e98a1099e0868397a3\"",
+    "generatedAt": "2026-12-04T17:48:39.466Z",
+    "sourceLastUpdated": "December 4, 2026",
+    "totalModels": 1056,
+    "rankedModels": 217,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -93,7 +93,7 @@
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
           "downloads": 33873,
-          "likes": 814
+          "likes": 816
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -104,35 +104,14 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-04T07:56:50.532Z",
+          "ts": "2026-12-04T20:52:08.043Z",
           "slug": "mimo-v2-6-pro",
-          "field": "displayScore",
-          "from": 62.9,
-          "to": 62.8
-        },
-        {
-          "ts": "2026-12-04T07:56:50.532Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "openRank",
-          "from": 9,
-          "to": 10
-        },
-        {
-          "ts": "2026-12-04T07:56:50.532Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.multimodalGrounded",
-          "from": 40,
-          "to": 41
-        },
-        {
-          "ts": "2026-12-04T07:56:50.532Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.agentic.aaBriefcaseElo",
-          "from": 1510,
-          "to": 1511
+          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
+          "from": 814,
+          "to": 816
         }
       ],
-      "changedAt": "2026-12-04T07:56:50.532Z"
+      "changedAt": "2026-12-04T20:52:08.043Z"
     }
   ]
 }
