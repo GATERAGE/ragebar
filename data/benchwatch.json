@@ -1,12 +1,12 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-06T20:32:57.311Z",
+  "checkedAt": "2026-12-07T08:15:43.206Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"64e281ed227e98584d52b4d5d90a5151\"",
-    "generatedAt": "2026-12-06T19:34:34.991Z",
+    "etag": "W/\"f66b14ddfff478fbfb32ee97fdb91b33\"",
+    "generatedAt": "2026-12-07T05:37:34.132Z",
     "sourceLastUpdated": "December 6, 2026",
-    "totalModels": 1101,
+    "totalModels": 1108,
     "rankedModels": 218,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
