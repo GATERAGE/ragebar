@@ -1,13 +1,13 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-09T11:25:28.248Z",
+  "checkedAt": "2026-12-10T03:04:02.049Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"67d1ebaf12a447e691ea9478b71db167\"",
-    "generatedAt": "2026-12-09T11:07:01.607Z",
-    "sourceLastUpdated": "December 8, 2026",
-    "totalModels": 1134,
-    "rankedModels": 218,
+    "etag": "W/\"aa9cc5559d0d35b2b3b90d8fe85192c1\"",
+    "generatedAt": "2026-12-10T01:15:21.726Z",
+    "sourceLastUpdated": "December 9, 2026",
+    "totalModels": 1147,
+    "rankedModels": 219,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -23,25 +23,25 @@
       "evidenceStatus": "supported",
       "displayScore": 62.9,
       "interval90": [
-        55.27,
-        70.53
+        55.25,
+        70.51
       ],
-      "overallRank": 46,
-      "openRank": 10,
+      "overallRank": 47,
+      "openRank": 11,
       "categoryScores": {
         "agentic": 78.7,
-        "coding": 65.1,
+        "coding": 65.2,
         "reasoning": 81.6,
-        "knowledge": 53.5
+        "knowledge": 53.6
       },
       "categoryRanks": {
-        "agentic": 28,
+        "agentic": 29,
         "coding": 34,
         "reasoning": 63,
-        "multimodalGrounded": 41
+        "multimodalGrounded": 43
       },
       "benchmarks": {
-        "agentic.gertLabs": 58.15,
+        "agentic.gertLabs": 57.89,
         "agentic.terminalBench41": 27,
         "agentic.gdpvalAa": 1673,
         "agentic.toolathlonVerified": 76.9,
@@ -68,7 +68,7 @@
         "reasoning.stemBench120": 2.172,
         "reasoning.lcr": 86.3,
         "reasoning.critpt": 26.6,
-        "multimodalGrounded.designArenaWebsite": 1360,
+        "multimodalGrounded.designArenaWebsite": 1363,
         "knowledge.artificialAnalysis": 46.32,
         "knowledge.aaHle": 49.4,
         "knowledge.aaOmniscienceIndex": -4.5,
@@ -88,7 +88,7 @@
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
           "downloads": 35712,
-          "likes": 821
+          "likes": 822
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -99,28 +99,70 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-09T11:25:28.248Z",
+          "ts": "2026-12-10T03:04:02.049Z",
           "slug": "mimo-v2-6-pro",
-          "field": "displayScore",
-          "from": 62.8,
-          "to": 62.9
+          "field": "overallRank",
+          "from": 46,
+          "to": 47
         },
         {
-          "ts": "2026-12-09T11:25:28.248Z",
+          "ts": "2026-12-10T03:04:02.049Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.coding",
-          "from": 36,
-          "to": 34
+          "field": "openRank",
+          "from": 10,
+          "to": 11
         },
         {
-          "ts": "2026-12-09T11:25:28.248Z",
+          "ts": "2026-12-10T03:04:02.049Z",
           "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.external.coworkerBench",
-          "from": null,
-          "to": 13.7
+          "field": "categoryScores.coding",
+          "from": 65.1,
+          "to": 65.2
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "categoryScores.knowledge",
+          "from": 53.5,
+          "to": 53.6
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "categoryRanks.agentic",
+          "from": 28,
+          "to": 29
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "categoryRanks.multimodalGrounded",
+          "from": 41,
+          "to": 43
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.agentic.gertLabs",
+          "from": 58.15,
+          "to": 57.89
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.multimodalGrounded.designArenaWebsite",
+          "from": 1360,
+          "to": 1363
+        },
+        {
+          "ts": "2026-12-10T03:04:02.049Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
+          "from": 821,
+          "to": 822
         }
       ],
-      "changedAt": "2026-12-09T11:25:28.248Z"
+      "changedAt": "2026-12-10T03:04:02.049Z"
     }
   ]
 }
