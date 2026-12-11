@@ -19,7 +19,7 @@ const page = (pre = '') => `<!doctype html><html><head></head><body><header><for
 <input type="search" id="head-search-input" class="head-search-input"></form><a href="#" class="head-search-trigger">⌕</a></header>
 <main></main>${pre}<footer><aside id="custom_html-2">${widget}</aside></footer></body></html>`;
 
-function boot({ store, empty, pre } = {}) {
+function boot({ store, empty, pre, sagi } = {}) {
   const calls = [];
   const dom = new JSDOM(page(pre), {
     url: 'https://rage.pythai.net/', runScripts: 'dangerously', pretendToBeVisual: true,
@@ -38,6 +38,17 @@ function boot({ store, empty, pre } = {}) {
         else if (u.pathname.endsWith('/substrate-sequence.json')) body = { name: 'DeltaVerse substrate sequence', version: '1.0.0', total: 1024, bundleCount: 128 };
         else if (u.hostname === 'raw.githubusercontent.com') body = { persona: 'mindx', name: 'mindX', mantra: 'Code is Law.', bdi: { beliefs: [] }, awareness: [{ belief: 'My memory is pgvectorscale with StreamingDiskANN.', source: 'docs/rage/EMBEDDING_SYSTEM.md' }] };
         else if (u.pathname === '/wp-json/wp/v2/search') body = empty ? [] : [{ id: 2, title: 'Two', url: 'https://rage.pythai.net/two/' }];
+        else if (sagi && u.pathname === '/ragesearch/health') body = { standard: 'ragesearch/1', version: '1.0.0', engine: 'sAGI rage',
+          documents: { health: 48630, lineage: 46 }, passages: { health: 48630, lineage: 46 }, dense_passages: { health: 5550, lineage: 46 },
+          model: 'all-minilm', legs: ['bm25', 'dense', 'es'], modes: ['search', 'agent'] };
+        else if (sagi && u.pathname === '/ragesearch/search') {
+          const legs = u.searchParams.get('legs').split(','), L = {};
+          for (const l of legs) L[l] = { algorithm: l, ok: true, ms: 1, n: 1 };
+          body = { standard: 'ragesearch/1', legs: L, results: [{ id: 'health:7', title: 'How do you treat a minor burn?', snippet: 'Cool it under running water.',
+            corpus: 'health', kind: 'passage', source: 'i-am-mushfiq/FirstAidQA', ranks: Object.fromEntries(legs.map((l) => [l, 1])) }] };
+          if (u.searchParams.get('mode') === 'agent') body.agent = { answer: 'Cool the burn under running water <b>[1]</b>.',
+            steps: [{ step: 'route', topics: ['health'] }, { step: 'widen', queries: ['burned', 'burn'] }, { step: 'retrieve', results: 1 }, { step: 'answer', ok: true }], citations: [] };
+        }
         else if (u.pathname === '/ragesearch/health') body = { standard: 'ragesearch/1', version: '1.0.0', documents: { articles: 226 }, passages: { articles: 1659 }, dense_documents: { self: 9 }, model: 'mxbai-embed-large', dims: 1024, query_vectors_cached: 3, embedding_now: 0, ingest: { last_run: '2026-10-22T06:00:00Z', errors: [] } };
         else if (u.pathname === '/ragesearch/search') {
           const legs = u.searchParams.get('legs').split(','), L = {}, res = [];
@@ -303,4 +314,47 @@ test("drag 👁 and 👂 onto Jaimla's faice: her eyes are the camera, her ears 
   assert.ok(!fzp.classList.contains('ri-show'), ':face toggles it');
   d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' })); await tick(220);
   assert.ok(stopped.includes('audio'), 'closing the stage still turns the microphone off');
+});
+
+test('1.4.0: corpora, legs and modes come from the service (sAGI: health, lineage, elasticsearch, agent)', { skip }, async () => {
+  const { w, d, calls } = boot({ sagi: true });
+  await tick(20); w.RagebarImmersive.open(''); await tick(80);
+  const chips = [...d.querySelectorAll('.ri-chip')].map((c) => c.textContent);
+  for (const c of ['health', 'lineage', 'all', 'elasticsearch', 'search', 'agent']) assert.ok(chips.includes(c), 'chip ' + c + ' in ' + chips.join(','));
+  assert.ok(!chips.includes('atlas') && !chips.includes('DeltaVerse'), 'what the service does not offer is not offered');
+  await ask(w, d, 'burned hand'); await tick(80);
+  assert.ok(calls.some((c) => /\/ragesearch\/search\?.*legs=bm25,es(&|$)/.test(c)), 'elasticsearch runs with the fast legs: ' + calls.filter((c) => /search\?/.test(c)).join(' '));
+  const card = d.querySelector('.ri-results .ri-card');
+  assert.match(card.querySelector('.ri-m').textContent, /health · passage · i-am-mushfiq\/FirstAidQA/);
+});
+
+test('1.4.0: agent mode asks once with mode=agent and shows the answer as text, with its steps', { skip }, async () => {
+  const { w, d, calls } = boot({ sagi: true });
+  await tick(20); w.RagebarImmersive.open(''); await tick(80);
+  [...d.querySelectorAll('.ri-chip')].find((c) => c.textContent === 'agent').click(); await tick(20);
+  await ask(w, d, 'burned hand'); await tick(80);
+  assert.ok(calls.some((c) => /mode=agent/.test(c) && /legs=bm25,es,dense/.test(c)), 'one agent call with every leg');
+  const a = d.querySelector('.ri-results .ri-agent');
+  assert.ok(a, 'the agent card leads the results');
+  assert.equal(a.querySelector('.ri-answer').textContent, 'Cool the burn under running water <b>[1]</b>.', 'text, never markup');
+  assert.equal(a.querySelector('b'), null);
+  assert.match(a.querySelector('.ri-m').textContent, /route → health · {2}|route → health/);
+  assert.match(a.querySelector('.ri-m').textContent, /widen → burned \| burn/);
+});
+
+test('1.4.0: a service that does not say (mindX) keeps the classic corpora and legs', { skip }, async () => {
+  const { w, d } = boot();
+  await tick(20); w.RagebarImmersive.open(''); await tick(80);
+  const chips = [...d.querySelectorAll('.ri-chip')].map((c) => c.textContent);
+  for (const c of ['articles', "RAGE's own", 'DeltaVerse', 'atlas', 'meaning']) assert.ok(chips.includes(c), c);
+  assert.ok(!chips.includes('agent') && !chips.includes('elasticsearch'));
+});
+
+test('1.4.0: atlas:false and deltaverse:false make the field fetch nothing but its own service', { skip }, async () => {
+  const { w, d, calls } = boot({ sagi: true, pre: '<script>window.RAGEBAR={search:"/ragesearch",wordpress:false,atlas:false,deltaverse:false}</script>' });
+  await tick(20); w.RagebarImmersive.open(''); await tick(80);
+  await ask(w, d, 'burned hand'); await tick(80);
+  const other = calls.filter((c) => !/^\/ragesearch\//.test(new URL(c, 'https://rage.pythai.net/').pathname));
+  assert.deepEqual(other, [], 'nothing fetched elsewhere');
+  assert.ok(d.querySelector('.ri-results .ri-card'), 'and it still answers');
 });

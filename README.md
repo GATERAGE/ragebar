@@ -160,6 +160,7 @@ standard, **[RAGESEARCH.md](RAGESEARCH.md)** (ragesearch/1), with a stdlib refer
 | `dense` | meaning: the store's own embedding model, nearest neighbours by cosine (mindX: pgvectorscale StreamingDiskANN) |
 | `atlas` | the phrase in a title, excerpt or tag of the site's atlas |
 | `wp` | WordPress's own search, fused in the visitor's browser |
+| `es` | Elasticsearch's BM25 over the service's own index (sAGI) |
 
 Reciprocal rank fusion, k = 60. Every leg reports `ok`, `ms`, `n` or why not; a slow leg (meaning, while the query
 is embedded) says `pending` and folds in when it lands.
@@ -175,6 +176,15 @@ is embedded) says `pending` and folds in when it lands.
   + sha256), tested by `tests/plugin_test.php` (docker php) and `tests/rage-menu-widget.test.mjs` (jsdom).
 - **bankML** searches itself the same way: `sAGI/selfsearch.py` over its code, logs, personas, `.memory`,
   `.history` and gitmind ledgers.
+
+- **Any ragesearch/1 service** (immersive field 1.4.0, `wordpress/ragebar-immersive.html`): the field reads the
+  service's `/health` and offers what it says: its corpora (`documents`), its legs (`legs`, an Elasticsearch leg
+  `es` among them) and its modes (`modes`). With `agent` it shows a **search · agent** switch; agent mode asks once
+  with `mode=agent` and shows the agent's answer (as text, never markup) and its steps above the results. A service
+  that does not say (mindX's) keeps the classic corpora and legs. `RAGEBAR.atlas=false` and `deltaverse=false` stop
+  the field fetching the atlas and the DeltaVerse count, so it talks to its own service only. First host:
+  [sAGI](https://github.com/AgenticPlace/sAGI-public) (`python -m rage serve`, or `/ragesearch` in sAGI's page). The
+  WordPress plugin's bundled copy is still 1.3.7 until it is rebuilt with `tools/build-plugin.mjs`.
 
 `wordpress/ragebar-atlas-widget.html` (v2.0.0, the atlas docked into the page) is a design that was never deployed.
 
