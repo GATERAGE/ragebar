@@ -336,3 +336,6 @@
 {"ts":"2026-12-13T04:28:23.286Z","slug":"mimo-v2-6-pro","field":"categoryRanks.agentic","from":30,"to":31}
 {"ts":"2026-12-13T04:28:23.286Z","slug":"mimo-v2-6-pro","field":"categoryRanks.coding","from":34,"to":35}
 {"ts":"2026-12-13T04:28:23.286Z","slug":"mimo-v2-6-pro","field":"categoryRanks.multimodalGrounded","from":42,"to":43}
+{"ts":"2026-12-13T21:40:02.978Z","slug":"mimo-v2-6-pro","field":"displayScore","from":62.9,"to":62.8}
+{"ts":"2026-12-13T21:40:02.978Z","slug":"mimo-v2-6-pro","field":"benchmarks.agentic.gertLabs","from":57.89,"to":57.87}
+{"ts":"2026-12-13T21:40:02.978Z","slug":"mimo-v2-6-pro","field":"benchmarks.external.orgWorld","from":null,"to":12.5}
