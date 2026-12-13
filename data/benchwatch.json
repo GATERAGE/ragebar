@@ -1,13 +1,13 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-12T09:36:47.804Z",
+  "checkedAt": "2026-12-13T04:28:23.286Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"95990f5118b88fb418e7f2eab9984889\"",
-    "generatedAt": "2026-12-12T08:04:33.569Z",
+    "etag": "W/\"d00381a54242c6b4d2fa550383aef77e\"",
+    "generatedAt": "2026-12-12T20:09:57.350Z",
     "sourceLastUpdated": "December 12, 2026",
-    "totalModels": 1195,
-    "rankedModels": 220,
+    "totalModels": 1197,
+    "rankedModels": 221,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -26,7 +26,7 @@
         55.25,
         70.51
       ],
-      "overallRank": 48,
+      "overallRank": 49,
       "openRank": 11,
       "categoryScores": {
         "agentic": 78.7,
@@ -35,10 +35,10 @@
         "knowledge": 53.6
       },
       "categoryRanks": {
-        "agentic": 30,
-        "coding": 34,
+        "agentic": 31,
+        "coding": 35,
         "reasoning": 66,
-        "multimodalGrounded": 42
+        "multimodalGrounded": 43
       },
       "benchmarks": {
         "agentic.gertLabs": 57.89,
@@ -88,7 +88,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 35784,
+          "downloads": 35285,
           "likes": 826
         },
         {
@@ -100,42 +100,35 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-12T09:36:47.804Z",
+          "ts": "2026-12-13T04:28:23.286Z",
           "slug": "mimo-v2-6-pro",
           "field": "overallRank",
-          "from": 47,
-          "to": 48
+          "from": 48,
+          "to": 49
         },
         {
-          "ts": "2026-12-12T09:36:47.804Z",
+          "ts": "2026-12-13T04:28:23.286Z",
           "slug": "mimo-v2-6-pro",
           "field": "categoryRanks.agentic",
-          "from": 29,
-          "to": 30
+          "from": 30,
+          "to": 31
         },
         {
-          "ts": "2026-12-12T09:36:47.804Z",
+          "ts": "2026-12-13T04:28:23.286Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.reasoning",
-          "from": 63,
-          "to": 66
+          "field": "categoryRanks.coding",
+          "from": 34,
+          "to": 35
         },
         {
-          "ts": "2026-12-12T09:36:47.804Z",
+          "ts": "2026-12-13T04:28:23.286Z",
           "slug": "mimo-v2-6-pro",
           "field": "categoryRanks.multimodalGrounded",
-          "from": 43,
-          "to": 42
-        },
-        {
-          "ts": "2026-12-12T09:36:47.804Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 825,
-          "to": 826
+          "from": 42,
+          "to": 43
         }
       ],
-      "changedAt": "2026-12-12T09:36:47.804Z"
+      "changedAt": "2026-12-13T04:28:23.286Z"
     }
   ]
 }
