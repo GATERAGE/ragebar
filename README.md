@@ -193,6 +193,10 @@ is embedded) says `pending` and folds in when it lands.
   (`--ri-g-rgb`, `--ri-soft`, `--ri-glass-rgb` and others), so a skin is a small stylesheet loaded after the field's own
   style. With no skin the default look is unchanged (its resolved colours were checked equal to 1.4.1's).
   [`skins/sagi.css`](skins/sagi.css) dresses the field as sAGI's console: indigo, cyan, near-black glass.
+- **The deep palette** (1.4.3, the menu too): navy-teal glass (`#091d2d`), bright jade (`#45f0a6`), gold (`#ffc857`) and
+  a 3px border (`--ri-edge`, `--ri-edge-rgb`) with a dark ring (`--ri-ring-rgb`) and a hairline outside it. The border's
+  contrast on the panel went from 1.6:1 to 6.6:1. The bar at rest (`#ragebar-input`, `#head-search-input`) is styled the
+  same. Colours only: no behaviour changed.
 
 `wordpress/ragebar-atlas-widget.html` (v2.0.0, the atlas docked into the page) is a design that was never deployed.
 
