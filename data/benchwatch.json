@@ -1,13 +1,13 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-16T08:35:46.835Z",
+  "checkedAt": "2026-12-16T21:04:57.803Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"b3249f16898b7b551f0e9d305003014c\"",
-    "generatedAt": "2026-12-16T05:26:58.958Z",
-    "sourceLastUpdated": "December 15, 2026",
-    "totalModels": 1201,
-    "rankedModels": 222,
+    "etag": "W/\"521437dd5920297f5c413615d17b6fdb\"",
+    "generatedAt": "2026-12-16T17:12:10.220Z",
+    "sourceLastUpdated": "December 16, 2026",
+    "totalModels": 1203,
+    "rankedModels": 224,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -23,11 +23,11 @@
       "evidenceStatus": "supported",
       "displayScore": 62.7,
       "interval90": [
-        55.07,
-        70.35
+        55.04,
+        70.32
       ],
-      "overallRank": 50,
-      "openRank": 11,
+      "overallRank": 52,
+      "openRank": 13,
       "categoryScores": {
         "agentic": 78.7,
         "coding": 65.2,
@@ -36,12 +36,12 @@
       },
       "categoryRanks": {
         "agentic": 33,
-        "coding": 37,
+        "coding": 38,
         "reasoning": 67,
         "multimodalGrounded": 43
       },
       "benchmarks": {
-        "agentic.gertLabs": 57.82,
+        "agentic.gertLabs": 57.63,
         "agentic.terminalBench41": 27,
         "agentic.gdpvalAa": 1673,
         "agentic.toolathlonVerified": 76.9,
@@ -77,7 +77,7 @@
         "knowledge.omniscienceHallucinationRate": 60.2,
         "external.coworkerBench": 13.7,
         "external.frontierPhysics": 1.2,
-        "external.stealthMark": 45.8,
+        "external.stealthMark": 45.1,
         "external.exploitBench": 47.9,
         "external.secBenchPro": 66.3,
         "external.orgWorld": 12.5
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 40066,
+          "downloads": 40195,
           "likes": 827
         },
         {
@@ -101,49 +101,42 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-15T13:57:36.952Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "displayScore",
-          "from": 62.8,
-          "to": 62.7
-        },
-        {
-          "ts": "2026-12-15T13:57:36.952Z",
+          "ts": "2026-12-16T21:04:57.803Z",
           "slug": "mimo-v2-6-pro",
           "field": "overallRank",
-          "from": 49,
-          "to": 50
+          "from": 50,
+          "to": 52
         },
         {
-          "ts": "2026-12-15T13:57:36.952Z",
+          "ts": "2026-12-16T21:04:57.803Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.agentic",
-          "from": 31,
-          "to": 33
+          "field": "openRank",
+          "from": 11,
+          "to": 13
         },
         {
-          "ts": "2026-12-15T13:57:36.952Z",
+          "ts": "2026-12-16T21:04:57.803Z",
           "slug": "mimo-v2-6-pro",
           "field": "categoryRanks.coding",
-          "from": 35,
-          "to": 37
+          "from": 37,
+          "to": 38
         },
         {
-          "ts": "2026-12-15T13:57:36.952Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.reasoning",
-          "from": 66,
-          "to": 67
-        },
-        {
-          "ts": "2026-12-15T13:57:36.952Z",
+          "ts": "2026-12-16T21:04:57.803Z",
           "slug": "mimo-v2-6-pro",
           "field": "benchmarks.agentic.gertLabs",
-          "from": 57.83,
-          "to": 57.82
+          "from": 57.82,
+          "to": 57.63
+        },
+        {
+          "ts": "2026-12-16T21:04:57.803Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.external.stealthMark",
+          "from": 45.8,
+          "to": 45.1
         }
       ],
-      "changedAt": "2026-12-15T13:57:36.952Z"
+      "changedAt": "2026-12-16T21:04:57.803Z"
     }
   ]
 }
