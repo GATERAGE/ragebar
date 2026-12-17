@@ -218,7 +218,7 @@ a.ri-act{color:var(--ri-g)!important;text-decoration:none!important}
   var spawnBtn=h('button',{'class':'ri-btn',type:'button',title:'❏ spawn a response window with these results','aria-label':'spawn a response window',text:'❏'});
   var homeBtn=h('button',{'class':'ri-btn',type:'button',title:'⌂ call every response window home','aria-label':'call the response windows home',text:'⌂'});
   var eyeBtn=h('button',{'class':'ri-btn ri-organ',type:'button',title:"👁 the camera: on, and the camera.control.panel · drag it onto Jaimla's faice and her eyes are the camera",'aria-label':'camera',text:'👁'});
-  var earBtn=h('button',{'class':'ri-btn ri-organ',type:'button',title:"👂 the microphone: on, and the audio.control.panel · drag it onto Jaimla's faice and her ears are the microphone",'aria-label':'microphone',text:'👂'});
+  var earBtn=h('button',{'class':'ri-btn ri-organ',type:'button',title:"👂 the microphone: press to turn it on with its audio.control.panel, press again to turn it off · drag it onto Jaimla's faice and her ears are the microphone",'aria-label':'microphone',text:'👂'});
   var netBtn=h('button',{'class':'ri-btn',type:'button',title:'⇄ networking.tools: every service RAGE uses, timed','aria-label':'networking tools',text:'⇄'});
   var camPanel=h('div',{'class':'ri-dev',role:'region','aria-label':'camera.control.panel'}), audPanel=h('div',{'class':'ri-dev',role:'region','aria-label':'audio.control.panel'}), netPanel=h('div',{'class':'ri-dev',role:'region','aria-label':'networking.tools'}), fzPanel=h('div',{'class':'ri-dev ri-fz',role:'region','aria-label':"Jaimla's faice"});
   var panel=h('div',{'class':'ri-panel',role:'region','aria-label':'RAGE control panel'}), diag=h('div',{'class':'ri-diag'});
@@ -395,7 +395,7 @@ a.ri-act{color:var(--ri-g)!important;text-decoration:none!important}
     var p=faceOpen()?jaimla():current(); import(DV+'/ollywoo/voicey.js').then(function(Vy){ return Vy.initVoicey({id:p.id,name:p.name,voice:p.id==='jaimla'?{docsplayer:'jaimla'}:undefined}).then(function(){ return Vy; }); })
       .then(function(Vy){ fz.Vy=Vy; mic.voice=(Vy.label&&Vy.label())||Vy.tierNow(); if(mic.stream) paintAud(); if(faceOpen()) paintFace(); say('speaking in '+p.name+"'s voice · "+mic.voice); return Vy.speak(text); })
       .catch(function(e){ say('voaicey could not speak: '+(e.message||e)); }); }
-  earBtn.addEventListener('click',function(){ if(Date.now()-(earBtn._dragged||0)<500) return; if(!mic.stream) micOn(''); else audPanel.classList.toggle('ri-show'); });
+  earBtn.addEventListener('click',function(){ if(Date.now()-(earBtn._dragged||0)<500) return; if(!mic.stream) micOn(''); else micOff(); });   // 1.4.4: a second press turns the microphone off
   /* ── Jaimla's faice (ollywoo faice.js): drop 👁 on it and its eyes are the camera, 👂 and its ears are the microphone ── */
   var fzCv=h('canvas',{'aria-label':"Jaimla's faice: drop 👁 on it for the eyes, 👂 for the ears; drag to turn it; click an eye or an ear for its panel"}), fzRead=h('div',{'class':'ri-diag'});
   var fz={F:null,T:null,R:null,sc:null,c3:null,raf:0,last:0,w:0,eyes:false,ears:false,seeing:null,video:null,Vy:null,buf:null,loading:null,err:''};
