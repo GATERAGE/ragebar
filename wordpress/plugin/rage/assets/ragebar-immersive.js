@@ -198,7 +198,8 @@
       c.clearRect(0,0,w,hh); c.strokeStyle='#45f0a6'; c.lineWidth=1.5; c.beginPath(); for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; sq+=v*v; peak=Math.max(peak,Math.abs(v)); var x=i/buf.length*w, y=hh/2+v*hh/2; if(i) c.lineTo(x,y); else c.moveTo(x,y); } c.stroke();
       if(peak>.2) spark(1);
       if(++fr%2) return; mic.an.getByteFrequencyData(fbuf); var bands=[0,1,2,3].map(function(b){ var a=edges[b], z=Math.max(a+1,edges[b+1]), t=0; for(var k=a;k<z;k++) t+=fbuf[k]; return Math.round(t/(z-a)/255*1000)/1000; });
-      soundOut({level:Math.min(1,Math.round(Math.sqrt(sq/buf.length)*3.5*1000)/1000),peak:Math.round(peak*1000)/1000,bands:bands,active:true}); })(); }
+      var wave=[]; for(var j=0;j<128;j++) wave.push(Math.round((buf[Math.floor(j*buf.length/128)]-128)/128*1000)/1000);   // the waveform, for an oscilloscope
+      soundOut({level:Math.min(1,Math.round(Math.sqrt(sq/buf.length)*3.5*1000)/1000),peak:Math.round(peak*1000)/1000,bands:bands,wave:wave,active:true}); })(); }
   function soundOut(d){ d.source='ragebar'; try{ document.dispatchEvent(new CustomEvent('dv:sound',{detail:d})); }catch(e){} }
   function paintAud(){ clear(audPanel); var t=mic.stream&&mic.stream.getAudioTracks()[0], st=t&&t.getSettings?t.getSettings():{};
     audPanel.appendChild(h('h4',{text:'audio.control.panel'})); audPanel.appendChild(scope);
