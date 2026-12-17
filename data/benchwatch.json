@@ -1,6 +1,6 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-16T21:04:57.803Z",
+  "checkedAt": "2026-12-17T13:08:15.891Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
     "etag": "W/\"521437dd5920297f5c413615d17b6fdb\"",
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 40195,
+          "downloads": 40107,
           "likes": 827
         },
         {
