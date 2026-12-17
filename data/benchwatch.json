@@ -1,10 +1,10 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-17T13:08:15.891Z",
+  "checkedAt": "2026-12-17T22:07:02.351Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"521437dd5920297f5c413615d17b6fdb\"",
-    "generatedAt": "2026-12-16T17:12:10.220Z",
+    "etag": "W/\"6c6bbafe09f8bbcda582aa9b735bcb39\"",
+    "generatedAt": "2026-12-17T15:05:29.940Z",
     "sourceLastUpdated": "December 16, 2026",
     "totalModels": 1203,
     "rankedModels": 224,
