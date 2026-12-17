@@ -1,16 +1,38 @@
-/* ragebar-immersive (RAGE plugin 1.5.7) — built from GATERAGE/ragebar wordpress/ragebar-immersive.html by tools/build-plugin.mjs. Edit the widget, not this file. */
+/* ragebar-immersive (RAGE plugin 1.5.8) — built from GATERAGE/ragebar wordpress/ragebar-immersive.html by tools/build-plugin.mjs. Edit the widget, not this file. */
 (function(){
   if(window.__ragebarImmersive) return; window.__ragebarImmersive=1; window.__ragebar=1;
-  var VERSION='1.3.7', cfg=window.RAGEBAR||{}, RS=typeof cfg.search==='string'?cfg.search.replace(/\/+$/,''):'https://deltaverse.pythai.net/ragesearch';
+  var VERSION='1.4.4', cfg=window.RAGEBAR||{}, RS=typeof cfg.search==='string'?cfg.search.replace(/\/+$/,''):'https://deltaverse.pythai.net/ragesearch';
+  // 1.4.1: RAGEBAR.sealed=true: the field reaches no host but its own page's origin and its own service. Off are
+  // every remote import (faicey, faice, three.js, voaicey), the DeltaVerse count and checks, LUVping, the built-in
+  // personas fetched from GitHub, the atlas, WordPress, and the browser's dictation (Chrome sends the audio to Google).
+  var SEALED=cfg.sealed===true; if(SEALED){ cfg.atlas=false; cfg.deltaverse=false; cfg.wordpress=false; }
+  function sealedSay(what){ if(!SEALED) return false; try{ say(what+': off on this page (sealed: nothing leaves this machine through the field)'); }catch(e){} return true; }
+  function safeUrl(u){ u=String(u||''); return /^(https?:\/\/|\/(?!\/))/i.test(u)?u:''; }
   var LEGS=[['bm25','words'],['dense','meaning'],['atlas','atlas'],['wp','wordpress'],['persona','persona']], CORPORA=[['articles','articles'],['self',"RAGE's own"],['deltaverse','DeltaVerse'],['all','all']], KS=[5,10,20];
-  var V={legs:{bm25:true,dense:true,atlas:true,wp:true,persona:true},corpus:'articles',k:10,panel:false,persona:'rage'};
-  try{ var sv=JSON.parse(localStorage.getItem('ragebar_vars')||'null'); if(sv){ if(sv.legs) for(var l in V.legs) if(l in sv.legs) V.legs[l]=!!sv.legs[l]; if(sv.corpus) V.corpus=sv.corpus; if(sv.k) V.k=+sv.k; V.panel=!!sv.panel; if(sv.persona) V.persona=sv.persona; V.corpusPicked=!!sv.corpusPicked; } }catch(e){}
+  var V={legs:{bm25:true,dense:true,atlas:true,wp:true,persona:true,es:true},corpus:'articles',k:10,panel:false,persona:'rage',agent:false};
+  // 1.4.0: the service says what it offers (GET /health): its corpora, its legs (an Elasticsearch leg among them) and
+  // its modes (agent). Until it has answered, and for a service that does not say (mindX's), the lists above stand.
+  var SVC={corpora:null,legs:null,agent:false,model:null}, CL={articles:'articles',self:"RAGE's own",deltaverse:'DeltaVerse',all:'all'};
+  if(Array.isArray(cfg.corpora)&&cfg.corpora.length){ CORPORA=cfg.corpora.map(function(C){ return Array.isArray(C)?C:[String(C),String(C)]; }); CORPORA.forEach(function(C){ CL[C[0]]=C[1]; }); }
+  function corpusLabel(c){ return CL[c]||c; }
+  try{ var sv=JSON.parse(localStorage.getItem('ragebar_vars')||'null'); if(sv){ if(sv.legs) for(var l in V.legs) if(l in sv.legs) V.legs[l]=!!sv.legs[l]; if(sv.corpus) V.corpus=sv.corpus; if(sv.k) V.k=+sv.k; V.panel=!!sv.panel; if(sv.persona) V.persona=sv.persona; V.corpusPicked=!!sv.corpusPicked; if('agent' in sv) V.agent=!!sv.agent; } }catch(e){}
   // a host without WordPress (deltaverse.pythai.net/rage) says so: the wordpress leg is neither offered nor fetched
   if(cfg.wordpress===false){ V.legs.wp=false; LEGS=LEGS.filter(function(L){ return L[0]!=='wp'; }); }
   // the host's corpus (RAGEBAR.corpus: the DeltaVerse's /rage searches 'all', RAGE and DeltaVerse together) until the reader picks one
   if(CORPORA.some(function(C){ return C[0]===cfg.corpus; })&&!V.corpusPicked) V.corpus=cfg.corpus;
+  function discover(){ if(!RS||cfg.discover===false) return;
+    fetch(RS+'/health').then(function(r){ return r.ok?r.json():null; },function(){ return null; }).then(function(d){ if(!d) return;
+      SVC.model=d.model||null;
+      if(!Array.isArray(cfg.corpora)&&d.documents&&!d.documents.articles){ var ks=Object.keys(d.documents);
+        if(ks.length){ CORPORA=ks.map(function(k){ return [k,(cfg.corpusLabels&&cfg.corpusLabels[k])||k]; }).concat([['all','all']]); CORPORA.forEach(function(C){ CL[C[0]]=C[1]; });
+          if(!CORPORA.some(function(C){ return C[0]===V.corpus; })) V.corpus=CORPORA.some(function(C){ return C[0]===cfg.corpus; })?cfg.corpus:'all'; } }
+      if(Array.isArray(d.legs)){ SVC.legs=d.legs;
+        LEGS=LEGS.filter(function(L){ return L[0]==='wp'||L[0]==='persona'||d.legs.indexOf(L[0])>=0; });
+        if(d.legs.indexOf('es')>=0&&!LEGS.some(function(L){ return L[0]==='es'; })) LEGS.splice(2,0,['es','elasticsearch']); }
+      SVC.agent=Array.isArray(d.modes)&&d.modes.indexOf('agent')>=0; if(!SVC.agent) V.agent=false;
+      if(typeof paintVars==='function') paintVars(); }); }
   function keep(){ try{ localStorage.setItem('ragebar_vars',JSON.stringify(V)); }catch(e){} }
-  function h(tag,attrs,kids){ var el=document.createElement(tag); if(attrs) for(var k in attrs){ if(k==='text') el.textContent=attrs[k]; else if(k==='on') for(var ev in attrs.on) el.addEventListener(ev,attrs.on[ev]); else el.setAttribute(k,attrs[k]); }
+  function h(tag,attrs,kids){ var el=document.createElement(tag); if(attrs) for(var k in attrs){ if(k==='text') el.textContent=attrs[k]; else if(k==='on') for(var ev in attrs.on) el.addEventListener(ev,attrs.on[ev]); else if(attrs[k]!=null) el.setAttribute(k,attrs[k]); }
     (kids||[]).forEach(function(c){ if(c!=null) el.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return el; }
   function clear(el){ while(el.firstChild) el.removeChild(el.firstChild); }
   /* ── the stage ── */
@@ -32,12 +54,12 @@
   var vars=h('div',{'class':'ri-vars',role:'group','aria-label':'RAGE variables'});
   var fill=h('i'), status=h('span',{text:''});
   var hint=h('div',{'class':'ri-hint',text:''});
-  var field=h('div',{'class':'ri-field'},[h('div',{'class':'ri-bar'},[h('span',{'class':'ri-dot'}),h('b',{text:'RAGE'}),modeRow,h('span',{'class':'ri-sp'}),dvEl,termBtn,eyeBtn,earBtn,netBtn,spawnBtn,homeBtn,xBtn]),q,rolo,h('div',{'class':'ri-meter'},[h('span',{'class':'ri-bar2'},[fill]),status]),hint,panel,fzPanel,camPanel,audPanel,netPanel]);
+  var field=h('div',{'class':'ri-field'},[h('div',{'class':'ri-bar'},[h('span',{'class':'ri-dot'}),h('b',{text:typeof cfg.brand==='string'&&cfg.brand?cfg.brand.slice(0,24):'RAGE'}),modeRow,h('span',{'class':'ri-sp'}),dvEl,termBtn,eyeBtn,earBtn,netBtn,spawnBtn,homeBtn,xBtn]),q,rolo,h('div',{'class':'ri-meter'},[h('span',{'class':'ri-bar2'},[fill]),status]),hint,panel,fzPanel,camPanel,audPanel,netPanel]);
   var legsEl=h('div',{'class':'ri-legs','aria-live':'polite'}), log=h('div',{'class':'ri-term-log','aria-live':'polite'}), list=h('ol',{'class':'ri-results','aria-label':'results'});
   var foot=h('div',{'class':'ri-foot'},['ragebar immersive '+VERSION+' · RAGE search to the ',h('a',{href:'https://github.com/GATERAGE/ragebar/blob/main/RAGESEARCH.md',target:'_blank',rel:'noopener',text:'ragesearch/1 standard'}),' · variables after ',h('a',{href:'https://github.com/Professor-Codephreak/ultimate-input-field',target:'_blank',rel:'noopener',text:'ultimate-input-field'}),' · ',h('a',{href:'/ragebar/',text:'the ragebar page'})]);
   var trailEl=h('div',{'class':'ri-trail','aria-label':'the trail you have travelled (shared with the rage menu)'});
   var stage=h('div',{'class':'ri-stage'},[field,legsEl,log,trailEl,list,foot]);
-  var box=h('div',{'class':'ri'+(cfg.backdrop==='clear'?' ri-clear':''),role:'dialog','aria-modal':cfg.backdrop==='clear'?'false':'true','aria-label':'RAGE search'},[h('div',{'class':'ri-back'}),cv,stage]);
+  var box=h('div',{'class':'ri'+(cfg.backdrop==='clear'?' ri-clear':'')+(/^[a-z0-9-]{1,24}$/.test(cfg.skin||'')?' ri-skin-'+cfg.skin:''),role:'dialog','aria-modal':cfg.backdrop==='clear'?'false':'true','aria-label':'RAGE search'},[h('div',{'class':'ri-back'}),cv,stage]);
   function mount(){ if(!box.parentNode) document.body.appendChild(box); }
   /* ── the variables: chips, after ultimate-input-field's action buttons ── */
   var stopBtn=h('button',{'class':'ri-btn ri-stop',type:'button',text:'STOP',title:'stop every request in flight',on:{click:function(){ stop(); }}});
@@ -47,14 +69,16 @@
   panel.appendChild(h('h4',{text:'actions'})); panel.appendChild(h('div',{'class':'ri-acts'},[stopBtn,clearBtn]));
   function paintVars(){ clear(vars);
     vars.appendChild(h('span',{'class':'ri-lab',text:'legs'}));
-    LEGS.forEach(function(L){ var on=V.legs[L[0]]; vars.appendChild(h('button',{'class':'ri-chip',type:'button','aria-pressed':on?'true':'false',title:{bm25:'BM25 over full text',dense:'meaning: mindX pgvectorscale',atlas:'the atlas phrase',wp:'WordPress search (this browser)'}[L[0]],text:L[1],on:{click:function(){ V.legs[L[0]]=!V.legs[L[0]]; if(!anyLeg()) V.legs[L[0]]=true; keep(); paintVars(); rerun(); }}})); });
+    LEGS.forEach(function(L){ var on=V.legs[L[0]]; vars.appendChild(h('button',{'class':'ri-chip',type:'button','aria-pressed':on?'true':'false',title:{bm25:'BM25 over full text',dense:'meaning: '+(SVC.model||'mindX pgvectorscale'),atlas:'the atlas phrase',wp:'WordPress search (this browser)',es:'Elasticsearch BM25 (the service\'s index)'}[L[0]],text:L[1],on:{click:function(){ V.legs[L[0]]=!V.legs[L[0]]; if(!anyLeg()) V.legs[L[0]]=true; keep(); paintVars(); rerun(); }}})); });
     vars.appendChild(h('span',{'class':'ri-lab',text:'corpus'}));
     CORPORA.forEach(function(C){ vars.appendChild(h('button',{'class':'ri-chip',type:'button','aria-pressed':V.corpus===C[0]?'true':'false',text:C[1],on:{click:function(){ V.corpus=C[0]; V.corpusPicked=true; keep(); paintVars(); rerun(); }}})); });
+    if(SVC.agent){ vars.appendChild(h('span',{'class':'ri-lab',text:'mode'}));
+      [['search',false],['agent',true]].forEach(function(M){ vars.appendChild(h('button',{'class':'ri-chip',type:'button','aria-pressed':V.agent===M[1]?'true':'false',title:M[1]?'agent: route to a corpus, widen the words, every leg, then an answer that cites [n]':'search: every leg, joined by rank',text:M[0],on:{click:function(){ V.agent=M[1]; keep(); paintVars(); rerun(); }}})); }); }
     vars.appendChild(h('span',{'class':'ri-lab',text:'k'}));
     KS.forEach(function(n){ vars.appendChild(h('button',{'class':'ri-chip',type:'button','aria-pressed':V.k===n?'true':'false',text:String(n),on:{click:function(){ V.k=n; keep(); paintVars(); rerun(); }}})); });
     termBtn.setAttribute('aria-pressed',V.panel?'true':'false'); field.classList.toggle('ri-panel-on',V.panel);
-    q.placeholder='ask RAGE: words and meaning…  (:help)';
-    hint.textContent='legs '+LEGS.filter(function(L){ return V.legs[L[0]]; }).map(function(L){ return L[1]; }).join(' · ')+' · corpus '+V.corpus+' · k '+V.k+'  —  Enter opens the first result · ↓ walks them · ❏ spawns a window · T control panel · Esc closes'; }
+    q.placeholder=typeof cfg.placeholder==='string'&&cfg.placeholder?cfg.placeholder.slice(0,90):'ask RAGE: words and meaning…  (:help)';
+    hint.textContent='legs '+LEGS.filter(function(L){ return V.legs[L[0]]; }).map(function(L){ return L[1]; }).join(' · ')+' · corpus '+corpusLabel(V.corpus)+(V.agent?' · agent':'')+' · k '+V.k+'  —  Enter opens the first result · ↓ walks them · ❏ spawns a window · T control panel · Esc closes'; }
   function anyLeg(){ for(var l in V.legs) if(V.legs[l]) return true; return false; }
   termBtn.addEventListener('click',function(){ V.panel=!V.panel; keep(); paintVars(); if(V.panel) diagnose(); q.focus(); });
   /* ── diagnostics: what the service says about itself (GET /health) ── */
@@ -63,15 +87,15 @@
     fetch(RS+'/health').then(function(r){ return r.ok?r.json():null; },function(){ return null; }).then(function(d){
       var rows=d?[['standard',d.standard+' '+d.version],['documents',Object.keys(d.documents||{}).map(function(k){ return k+' '+d.documents[k]; }).join(' · ')],
         ['passages',Object.keys(d.passages||{}).map(function(k){ return k+' '+d.passages[k]; }).join(' · ')],
-        ['meaning covers',Object.keys(d.dense_documents||{}).map(function(k){ return k+' '+d.dense_documents[k]; }).join(' · ')||'nothing embedded yet'],
-        ['model',d.model+' · '+d.dims+' d'],['query vectors',d.query_vectors_cached+' cached · '+d.embedding_now+' embedding now'],
+        ['meaning covers',Object.keys(d.dense_documents||d.dense_passages||{}).map(function(k){ var o=d.dense_documents||d.dense_passages; return k+' '+o[k]; }).join(' · ')||'nothing embedded yet'],
+        ['model',(d.model||'?')+(d.dims?' · '+d.dims+' d':'')],['legs',(d.legs||[]).join(' · ')||'not said'],['modes',(d.modes||['search']).join(' · ')],['query vectors',d.query_vectors_cached+' cached · '+d.embedding_now+' embedding now'],
         ['last ingest',(d.ingest&&d.ingest.last_run||'never')+((d.ingest&&d.ingest.errors&&d.ingest.errors.length)?' · '+d.ingest.errors[0]:'')],['read',(Date.now()-t0)+' ms, now']]:[['verdict','unavailable']];
       rows.forEach(function(r){ diag.appendChild(h('span',{text:r[0]})); diag.appendChild(h('span',{'class':r[0]==='verdict'?'ri-bad':'',text:String(r[1])})); }); }); }
   /* ── sparks: the rage, full screen ── */
   var ctx=cv.getContext&&cv.getContext('2d'), sparks=[], heat=0, raf=0, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   function size(){ var d=Math.min(window.devicePixelRatio||1,2); cv.width=innerWidth*d; cv.height=innerHeight*d; }
   function spark(n,red){ if(reduce||!ctx) return; var r=field.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
-    for(var i=0;i<n;i++) sparks.push({x:(r.left+Math.random()*r.width)*d,y:(r.bottom-4)*d,vx:(Math.random()-.5)*3,vy:-(.6+Math.random()*2.6),l:1,c:red?'#ff3b30':(Math.random()<.12?'#ffb340':'#3ddc84')});
+    for(var i=0;i<n;i++) sparks.push({x:(r.left+Math.random()*r.width)*d,y:(r.bottom-4)*d,vx:(Math.random()-.5)*3,vy:-(.6+Math.random()*2.6),l:1,c:red?'#ff5a52':(Math.random()<.12?'#ffc857':'#45f0a6')});
     heat=Math.min(1,heat+n/50); if(!raf) raf=requestAnimationFrame(draw); }
   function draw(){ raf=0; if(!cv.width) return; ctx.clearRect(0,0,cv.width,cv.height); heat*=.975;
     for(var i=sparks.length-1;i>=0;i--){ var s=sparks[i]; s.x+=s.vx; s.y+=s.vy; s.vy+=.025; s.l-=.018; if(s.l<=0){ sparks.splice(i,1); continue; } ctx.globalAlpha=s.l*.9; ctx.fillStyle=s.c; ctx.fillRect(s.x,s.y,2.4,2.4); }
@@ -79,13 +103,13 @@
   function meter(v,red,txt){ fill.style.width=Math.round(Math.max(0,Math.min(1,v))*100)+'%'; field.classList.toggle('ri-red',!!red); field.classList.toggle('ri-lit',!red&&v>0); if(txt!=null) status.textContent=txt; }
   /* ── open / close ── */
   var isOpen=false, back=null;
-  function open(seed){ mount(); if(!isOpen){ isOpen=true; back=document.activeElement; box.classList.remove('ri-closing'); box.classList.add('ri-open'); document.documentElement.style.overflow='hidden'; size(); paintVars(); spark(24); }
+  function open(seed){ mount(); if(!isOpen){ isOpen=true; back=document.activeElement; box.classList.remove('ri-closing'); box.classList.add('ri-open'); document.documentElement.style.overflow='hidden'; size(); paintVars(); spark(24); if(!discover.done){ discover.done=1; discover(); } }
     substrates(); paintRolo(); loadBuilt(current()); atlasLoad().then(paintTrail,function(){}); if(V.panel) diagnose(); if(seed!=null&&seed!==''&&q.value!==seed){ q.value=seed; rerun(); } setTimeout(function(){ try{ q.focus({preventScroll:true}); }catch(e){} },30); }
   function close(){ if(!isOpen) return; isOpen=false; if(cam.stream) camOff(); if(mic.stream) micOff(); faceHide(); box.classList.add('ri-closing'); document.documentElement.style.overflow='';
     setTimeout(function(){ if(!isOpen) box.classList.remove('ri-open','ri-closing'); },reduce?0:180); try{ back&&back.focus&&back.focus({preventScroll:true}); }catch(e){} }
   xBtn.addEventListener('click',close);
   // RAGEBAR.stay (a page that IS the search, e.g. deltaverse.pythai.net/rage): reading never leaves it; a link opens beside it
-  function go(href){ if(!href) return; if(cfg.stay) window.open(href,'_blank','noopener'); else location.href=href; }
+  function go(href){ href=safeUrl(href); if(!href) return; if(cfg.stay) window.open(href,'_blank','noopener'); else location.href=href; }
   box.addEventListener('click',function(e){ if(!cfg.stay||e.defaultPrevented||e.button) return; var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target==='_blank') return;
     var u; try{ u=new URL(a.getAttribute('href'),location.href); }catch(x){ return; } if(u.origin===location.origin&&u.pathname===location.pathname) return; e.preventDefault(); go(u.href); });
   box.addEventListener('pointerdown',function(e){ if(cfg.backdrop!=='clear'&&(e.target===stage||e.target.classList.contains('ri-back'))) close(); });
@@ -115,7 +139,7 @@
   hookAll(); document.addEventListener('DOMContentLoaded',hookAll); window.addEventListener('load',hookAll);
   /* ── DeltaVerse awareness: the substrate count, read live (its first 4 KB carry total and bundleCount) ── */
   var DVSEQ='https://deltaverse.pythai.net/engine/ngn/substrate-sequence.json';
-  function substrates(){ var c=null; try{ c=JSON.parse(sessionStorage.getItem('ragebar_dv')||'null'); }catch(e){}
+  function substrates(){ if(cfg.deltaverse===false){ dvEl.textContent=''; dvEl.removeAttribute('href'); dvEl.hidden=true; return; } var c=null; try{ c=JSON.parse(sessionStorage.getItem('ragebar_dv')||'null'); }catch(e){}
     var show=function(x){ dvEl.textContent='DeltaVerse ◇ '+x.total.toLocaleString()+' substrates · '+x.bundles+' bundles'; dvEl.title='the DeltaVerse substrate sequence v'+x.v+', counted live from '+DVSEQ; };
     if(c&&c.total){ show(c); return; }
     fetch(DVSEQ,{headers:{Range:'bytes=0-4095'}}).then(function(r){ return r.ok?r.text():Promise.reject(r.status); }).then(function(t){
@@ -123,7 +147,7 @@
       var x={total:+tot[1],bundles:b?+b[1]:'?',v:v?v[1]:'?'}; try{ sessionStorage.setItem('ragebar_dv',JSON.stringify(x)); }catch(e){} show(x); })
       .catch(function(){ dvEl.textContent='DeltaVerse ◇ count unavailable'; }); }
   /* ── devices: 👁 camera.control.panel · 👂 audio.control.panel · ⇄ networking.tools ── */
-  var DV=(typeof cfg.deltaverse==='string'?cfg.deltaverse:'https://deltaverse.pythai.net').replace(/\/+$/,'');
+  var DV=SEALED?'':(typeof cfg.deltaverse==='string'?cfg.deltaverse:'https://deltaverse.pythai.net').replace(/\/+$/,'');
   function kv(el,rows){ clear(el); rows.forEach(function(r){ el.appendChild(h('span',{text:r[0]})); el.appendChild(h('span',{'class':r[2]||'',text:String(r[1])})); }); }
   function devSelect(kind,cur,onpick){ var sel=h('select',{'aria-label':kind==='videoinput'?'camera':'microphone'});
     if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices) navigator.mediaDevices.enumerateDevices().then(function(ds){ clear(sel); ds.filter(function(d){ return d.kind===kind; }).forEach(function(d,i){ var o=h('option',{value:d.deviceId,text:d.label||((kind==='videoinput'?'camera ':'microphone ')+(i+1))}); if(d.deviceId===cur) o.selected=true; sel.appendChild(o); }); });
@@ -144,7 +168,7 @@
       h('button',{'class':'ri-btn ri-stop',type:'button',text:'camera OFF',on:{click:camOff}})]));
     camPanel.appendChild(camRead); kv(camRead,[['camera',(t&&t.label)||'on'],['frame',(st.width||'?')+' × '+(st.height||'?')+(st.frameRate?' · '+Math.round(st.frameRate)+' fps':'')],['faicey',cam.face?'reading the face…':'off — ◉ faicey reads presence, distance, head pose and expression']]);
     camPanel.appendChild(h('div',{'class':'ri-note',text:'The picture stays in this browser. faicey runs here too: its model is downloaded, your face is not uploaded.'})); }
-  function faceOn(){ cam.face='loading'; paintCam(); kv(camRead,[['faicey','loading MediaPipe from '+DV+' …']]);
+  function faceOn(){ if(sealedSay('faicey')) return; cam.face='loading'; paintCam(); kv(camRead,[['faicey','loading MediaPipe from '+DV+' …']]);
     import(DV+'/ollywoo/faicey.js').then(function(F){ return F.initFaicey().then(function(){ return F; }); }).then(function(F){ cam.face=F; paintCam();
       (function loop(){ cam.raf=requestAnimationFrame(loop); if(!cam.video||!cam.face||cam.face==='loading') return; var r=F.detect(cam.video,performance.now()); if(!r) return;
         if(!r.present){ kv(camRead,[['face','not in view']]); return; }
@@ -157,7 +181,7 @@
   // the microphone
   var mic={stream:null,ctx:null,an:null,raf:0,rec:null,voice:null,dev:''}, micRead=h('div',{'class':'ri-diag'}), scope=h('canvas',{'class':'ri-scope','aria-hidden':'true'});
   var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-  function micOff(){ if(mic.raf) cancelAnimationFrame(mic.raf); mic.raf=0; if(mic.rec){ try{ mic.rec.stop(); }catch(e){} mic.rec=null; } if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); }); mic.stream=null;
+  function micOff(){ if(mic.raf) cancelAnimationFrame(mic.raf); mic.raf=0; if(mic.stream) soundOut({level:0,peak:0,bands:[0,0,0,0],active:false}); if(mic.rec){ try{ mic.rec.stop(); }catch(e){} mic.rec=null; } if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); }); mic.stream=null;
     if(mic.ctx){ try{ mic.ctx.close(); }catch(e){} mic.ctx=null; } earBtn.classList.remove('ri-live'); audPanel.classList.remove('ri-show'); fz.ears=false; faceDevices(); say('microphone off'); }
   function micOn(dev,quiet){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('this browser offers no microphone here'); return; }
     if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
@@ -165,9 +189,17 @@
       try{ var AC=window.AudioContext||window.webkitAudioContext; if(mic.ctx) mic.ctx.close(); mic.ctx=new AC(); mic.an=mic.ctx.createAnalyser(); mic.an.fftSize=1024; mic.ctx.createMediaStreamSource(st).connect(mic.an); }catch(e){ mic.an=null; }
       paintAud(); if(!quiet) audPanel.classList.add('ri-show'); drawScope(); faceDevices(); if(fz.ears) say("Jaimla's ears are the microphone"); }).catch(function(e){ say('the microphone did not open: '+(e.name||e.message||e)); }); }
   function drawScope(){ if(mic.raf) cancelAnimationFrame(mic.raf); var c=scope.getContext&&scope.getContext('2d'); if(!c||!mic.an) return; var buf=new Uint8Array(mic.an.fftSize);
-    (function loop(){ mic.raf=requestAnimationFrame(loop); var w=scope.width=scope.clientWidth||300, hh=scope.height=56; mic.an.getByteTimeDomainData(buf); var peak=0;
-      c.clearRect(0,0,w,hh); c.strokeStyle='#3ddc84'; c.lineWidth=1.5; c.beginPath(); for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; peak=Math.max(peak,Math.abs(v)); var x=i/buf.length*w, y=hh/2+v*hh/2; if(i) c.lineTo(x,y); else c.moveTo(x,y); } c.stroke();
-      if(peak>.2) spark(1); })(); }
+    // 1.4.4: the sound is announced on document as 'dv:sound' {level, peak, bands[4], active, source} about 30 times a
+    // second, so a DeltaVerse substrate behind the field can answer it (the shape of DVDirector's voaice senses:
+    // level is the RMS, bands are 20-250 Hz, 250-2k, 2k-6k, 6k-16k, each 0..1). Numbers only: the sound never leaves.
+    var fbuf=new Uint8Array(mic.an.frequencyBinCount), hz=(mic.ctx&&mic.ctx.sampleRate||48000)/mic.an.fftSize, fr=0,
+        edges=[20,250,2000,6000,16000].map(function(x){ return Math.max(1,Math.min(fbuf.length,Math.round(x/hz))); });
+    (function loop(){ mic.raf=requestAnimationFrame(loop); var w=scope.width=scope.clientWidth||300, hh=scope.height=56; mic.an.getByteTimeDomainData(buf); var peak=0, sq=0;
+      c.clearRect(0,0,w,hh); c.strokeStyle='#45f0a6'; c.lineWidth=1.5; c.beginPath(); for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; sq+=v*v; peak=Math.max(peak,Math.abs(v)); var x=i/buf.length*w, y=hh/2+v*hh/2; if(i) c.lineTo(x,y); else c.moveTo(x,y); } c.stroke();
+      if(peak>.2) spark(1);
+      if(++fr%2) return; mic.an.getByteFrequencyData(fbuf); var bands=[0,1,2,3].map(function(b){ var a=edges[b], z=Math.max(a+1,edges[b+1]), t=0; for(var k=a;k<z;k++) t+=fbuf[k]; return Math.round(t/(z-a)/255*1000)/1000; });
+      soundOut({level:Math.min(1,Math.round(Math.sqrt(sq/buf.length)*3.5*1000)/1000),peak:Math.round(peak*1000)/1000,bands:bands,active:true}); })(); }
+  function soundOut(d){ d.source='ragebar'; try{ document.dispatchEvent(new CustomEvent('dv:sound',{detail:d})); }catch(e){} }
   function paintAud(){ clear(audPanel); var t=mic.stream&&mic.stream.getAudioTracks()[0], st=t&&t.getSettings?t.getSettings():{};
     audPanel.appendChild(h('h4',{text:'audio.control.panel'})); audPanel.appendChild(scope);
     audPanel.appendChild(h('div',{'class':'ri-acts'},[devSelect('audioinput',mic.dev,micOn),
@@ -176,12 +208,12 @@
       h('button',{'class':'ri-btn ri-stop',type:'button',text:'microphone OFF',on:{click:micOff}})]));
     audPanel.appendChild(micRead); kv(micRead,[['microphone',(t&&t.label)||'on'],['signal',(st.sampleRate?st.sampleRate+' Hz · ':'')+(st.channelCount||1)+' ch'+(st.echoCancellation?' · echo cancel':'')+(st.noiseSuppression?' · noise suppr.':'')],['voice',mic.voice?mic.voice:'not loaded — 🗣 loads voaicey']]);
     audPanel.appendChild(h('div',{'class':'ri-note',text:"The sound stays in this browser, except dictation: that is the browser's own recogniser, which in Chrome and Edge sends the audio to Google or Microsoft (Firefox has none). The answer is spoken by voaicey: on this machine where it can, else by the DeltaVerse voice renderer, which receives only the answer's text."})); }
-  function dictateOn(){ if(!Rec){ say('this browser has no speech recogniser: dictation is not available here'); return; } var r=new Rec(); r.lang=navigator.language||'en-US'; r.interimResults=true; r.continuous=false;
+  function dictateOn(){ if(sealedSay('dictation')) return; if(!Rec){ say('this browser has no speech recogniser: dictation is not available here'); return; } var r=new Rec(); r.lang=navigator.language||'en-US'; r.interimResults=true; r.continuous=false;
     r.onresult=function(e){ var txt='', fin=false; for(var i=e.resultIndex;i<e.results.length;i++){ txt+=e.results[i][0].transcript; if(e.results[i].isFinal) fin=true; } q.value=txt.trim(); if(fin){ say('heard: '+q.value); rerun(); } };
     r.onerror=function(e){ say('dictation: '+(e.error||'stopped')); }; r.onend=function(){ mic.rec=null; if(mic.stream) paintAud(); };
     try{ r.start(); mic.rec=r; paintAud(); }catch(e){ say('dictation did not start: '+e.message); } }
   function dictateOff(){ if(mic.rec){ try{ mic.rec.stop(); }catch(e){} } mic.rec=null; paintAud(); }
-  function speakAnswer(){ var cards=Array.prototype.slice.call(list.querySelectorAll('.ri-t')).slice(0,3).map(function(t){ return t.textContent; });
+  function speakAnswer(){ if(sealedSay('voaicey')) return; var cards=Array.prototype.slice.call(list.querySelectorAll('.ri-t')).slice(0,3).map(function(t){ return t.textContent; });
     if(!cards.length){ say('nothing to speak yet: ask first'); return; } var text=(lastQuery?'For '+lastQuery+': ':'')+cards.join('. ')+'.';
     window.OLLYWOO_ENGINE_BASE=window.OLLYWOO_ENGINE_BASE||DV+'/engine/ngn/'; window.OLLYWOO_DOCSPLAYER_URL=window.OLLYWOO_DOCSPLAYER_URL||DV+'/docsplayer';
     var p=faceOpen()?jaimla():current(); import(DV+'/ollywoo/voicey.js').then(function(Vy){ return Vy.initVoicey({id:p.id,name:p.name,voice:p.id==='jaimla'?{docsplayer:'jaimla'}:undefined}).then(function(){ return Vy; }); })
@@ -201,11 +233,11 @@
     faceLoad().then(function(){ if(faceOpen()&&!fz.raf&&fz.F) faceFrame(); }); }
   function faceHide(){ fzPanel.classList.remove('ri-show'); if(fz.raf) cancelAnimationFrame(fz.raf); fz.raf=0; }
   function faceLoad(){ if(fz.F) return Promise.resolve(); if(fz.loading) return fz.loading;
-    fz.loading=(typeof cfg.faice==='function'?Promise.resolve(cfg.faice()):Promise.all([import(DV+'/vendor/three/build/three.module.min.js'),import(DV+'/ollywoo/faice.js')])).then(function(m){ var T=m[0];
+    fz.loading=(typeof cfg.faice==='function'?Promise.resolve(cfg.faice()):SEALED?Promise.reject(new Error('sealed: faice.js is not loaded from another host')):Promise.all([import(DV+'/vendor/three/build/three.module.min.js'),import(DV+'/ollywoo/faice.js')])).then(function(m){ var T=m[0];
       fz.R=new T.WebGLRenderer({canvas:fzCv,alpha:true,antialias:true}); fz.R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       fz.sc=new T.Scene(); fz.c3=new T.PerspectiveCamera(30,1,.1,10); fz.c3.position.set(0,0,2.1);
       fz.sc.add(new T.HemisphereLight(0xdfffe9,0x050807,1.6)); var dl=new T.DirectionalLight(0xffffff,2.2); dl.position.set(.7,.9,1.6); fz.sc.add(dl);
-      fz.F=m[1].createFaice(T,{accent:'#3ddc84',radius:.42}); fz.T=T; fz.sc.add(fz.F.group); fz.F.attachDrag(fzCv); faceEyes(); paintFace(); })
+      fz.F=m[1].createFaice(T,{accent:'#45f0a6',radius:.42}); fz.T=T; fz.sc.add(fz.F.group); fz.F.attachDrag(fzCv); faceEyes(); paintFace(); })
       .catch(function(e){ fz.loading=null; fz.err=String(e&&e.message||e); paintFace(); }); return fz.loading; }
   // the eyes see through the camera: the same stream, in a video of the faice's own (the panel's preview may be hidden)
   function faceEyes(){ if(!fz.F) return; var s=fz.eyes&&cam.stream||null; if(s===fz.seeing) return; fz.seeing=s;
@@ -255,6 +287,7 @@
     kv(netRead,rows.concat([['checking','…']]));
     var checks=[['RAGE search /health',RS?RS+'/health':null,{cache:'no-store'}],['RAGE search, words',RS?RS+'/search?legs=bm25&k=1&q=rage':null,{cache:'no-store'}],['WordPress search',cfg.wordpress===false?null:'/wp-json/wp/v2/search?per_page=1&search=rage',{cache:'no-store'}],
       ['DeltaVerse sequence',DVSEQ,{headers:{Range:'bytes=0-255'},cache:'no-store'}],['ollywoo toolkit',DV+'/ollywoo/voicey.js',{method:'HEAD',cache:'no-store'}],['LUVping (luv.pythai.net)','https://luv.pythai.net/luvping',{mode:'no-cors',cache:'no-store'}]];
+    if(SEALED) checks=checks.filter(function(ck){ return RS&&ck[1]&&ck[1].indexOf(RS)===0; });   // its own service only
     var out=rows.slice(); (function next(i){ if(i>=checks.length){ kv(netRead,out); return; } var ck=checks[i]; if(!ck[1]){ out.push([ck[0],'not configured','ri-bad']); next(i+1); return; }
       timed(ck[1],ck[2]).then(function(r){ out.push([ck[0],(r.ok?'':'✕ ')+r.code+' · '+r.ms+' ms',r.ok?(r.ms>1500?'ri-pend':'ri-ok'):'ri-bad']); kv(netRead,out.concat(i+1<checks.length?[['checking','…']]:[])); next(i+1); }); })(0); }
   netBtn.addEventListener('click',function(){ if(netPanel.classList.contains('ri-show')) netPanel.classList.remove('ri-show'); else { netPanel.classList.add('ri-show'); netRun(); } });
@@ -269,6 +302,7 @@
     {id:'bankml',name:'bankML',url:'https://raw.githubusercontent.com/cryptoAGI/bankml/main/sAGI/personas/bankml.persona'},
     {id:'jaimla',name:'Jaimla',url:'https://raw.githubusercontent.com/cryptoAGI/jaimla/main/jaimla.persona'},
     {id:'savante',name:'Savante',role:'gatekeeper',url:'https://raw.githubusercontent.com/cryptoAGI/savante/main/savante.persona'}];
+  if(SEALED) BUILT=BUILT.filter(function(P){ return !P.url; });   // no persona fetched from GitHub
   var mine=[]; try{ mine=JSON.parse(localStorage.getItem('ragebar_personas')||'[]'); if(!Array.isArray(mine)) mine=[]; }catch(e){ mine=[]; }
   function people(){ return BUILT.concat(mine); }
   function keepPeople(){ try{ localStorage.setItem('ragebar_personas',JSON.stringify(mine.slice(-12))); }catch(e){ say('this browser would not keep the persona (storage full or off): it stays for this visit'); } }
@@ -318,6 +352,7 @@
   var ATLAS=typeof cfg.atlas==='string'?cfg.atlas:'https://deltaverse.pythai.net/audio/atlas.json', VOICE={overlord:'OVERLORD',jaimla:'JAIMLA',neural:'NEURAL',savante:'SAVANTE'};
   var A=null, BY={}, aLoading=null;
   function atlasLoad(){ if(A) return Promise.resolve(A); if(aLoading) return aLoading;
+    if(cfg.atlas===false){ A={tags:{},art:[]}; return Promise.resolve(A); }   // 1.4.0: a host with no atlas fetches none
     aLoading=fetch(ATLAS,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(function(j){ A=j; (j.art||[]).forEach(function(a){ BY[a.id]=a; }); return j; }).catch(function(e){ aLoading=null; throw e; });
     return aLoading; }
   function tstate(){ var s=null; try{ s=JSON.parse(sessionStorage.getItem('ragemap_v1')||'null'); }catch(e){} s=s||{}; s.trail=s.trail||[]; s.seen=s.seen||{}; s.collected=s.collected||{}; return s; }
@@ -352,7 +387,7 @@
         if(a.x) body.appendChild(h('p',{text:a.x}));
         body.appendChild(h('div',{'class':'ri-m'},[a.d+' · post '+a.id,voices.length?h('span',{'class':'ri-voice',text:' · LISTEN in '+voices.join(', ')}):' · not rendered yet']));
         var acts=h('div',{'class':'ri-acts2'});
-        acts.appendChild(h('a',{'class':'ri-act',href:a.u,text:'read →'}));
+        acts.appendChild(h('a',{'class':'ri-act',href:safeUrl(a.u)||null,text:'read →'}));
         acts.appendChild(h('button',{'class':'ri-act',type:'button',text:'✵ kindred',on:{click:function(){ spawnList(body,'kindred · '+a.t,kindred(a)); }}}));
         acts.appendChild(h('button',{'class':'ri-act',type:'button',text:'↔ its thread',on:{click:function(){ spawnList(body,'its thread · '+((a.p||[])[0]||''),thread(a)); }}}));
         tagsOf(a).slice(0,5).forEach(function(t){ acts.appendChild(h('button',{'class':'ri-act',type:'button',text:'#'+A.tags[t],on:{click:function(){ spawnList(body,'#'+A.tags[t],byTag(t)); }}})); });
@@ -410,18 +445,20 @@
       var ranks=h('div',{'class':'ri-ranks'}); Object.keys(e.ranks).forEach(function(l){ ranks.appendChild(h('span',{'class':'ri-rank',text:legName(l)+' '+e.ranks[l]})); });
       var fuse=h('div',{'class':'ri-fuse',style:'width:'+Math.round(e.s/max*100)+'%'});
       if(BY[e.id]&&(it.corpus==null||it.corpus==='articles')){ var ac=artCard(BY[e.id],{ranks:ranks,snippet:it.snippet,fuse:fuse}); ac.style.animationDelay=(i*35)+'ms'; list.appendChild(h('li',{},[ac])); return; }
-      var card=h(it.url?'a':'div',{'class':'ri-card',href:it.url||null,tabindex:'0',style:'animation-delay:'+(i*35)+'ms'},[h('div',{'class':'ri-t',text:it.title||String(e.id)}),h('div',{'class':'ri-m',text:[it.date,it.corpus==='self'?"RAGE's own":it.corpus==='deltaverse'?'DeltaVerse':'',it.kind&&it.kind!=='article'?it.kind:''].filter(Boolean).join(' · ')}),it.snippet?h('div',{'class':'ri-s',text:it.snippet}):null,ranks,fuse]);
+      var card=h(safeUrl(it.url)?'a':'div',{'class':'ri-card',href:safeUrl(it.url)||null,tabindex:'0',style:'animation-delay:'+(i*35)+'ms'},[h('div',{'class':'ri-t',text:it.title||String(e.id)}),h('div',{'class':'ri-m',text:[it.date,it.corpus&&it.corpus!=='articles'?corpusLabel(it.corpus):'',it.kind&&it.kind!=='article'?it.kind:'',it.source||''].filter(Boolean).join(' · ')}),it.snippet?h('div',{'class':'ri-s',text:it.snippet}):null,ranks,fuse]);
       if(it.corpus==='self'||it.kind==='persona'){ if(it.url){ card.target='_blank'; card.rel='noopener'; } }
       if(!it.url) card.removeAttribute('href'); list.appendChild(h('li',{},[card])); });
     var pend=function(k){ return !legs[k].ok&&/^pending/.test(legs[k].error||''); };
     var done=Object.keys(legs).every(function(k){ return !pend(k); }), wordsDone=Object.keys(legs).every(function(k){ return k==='dense'||!pend(k); });
     if(!fused.length&&wordsDone){ meter(1,true,'nothing. the engine is furious.'+(done?'':' · meaning still raging…')); if(done||!box.__red){ spark(30,true); } box.__red=1; }
     else { box.__red=0; meter(.3+Math.min(.7,fused.length/Math.max(1,V.k)*.7),false,fused.length+' found · '+Object.keys(legs).filter(function(k){ return legs[k].ok; }).length+' of '+Object.keys(legs).length+' legs'+(done?'':' · still raging…')); spark(Math.min(20,3+fused.length)); } }
-  function legsParam(dense){ var a=[]; if(V.legs.bm25) a.push('bm25'); if(V.legs.atlas) a.push('atlas'); if(dense&&V.legs.dense) a.push('dense'); return a.join(','); }
+  function offered(l){ return LEGS.some(function(L){ return L[0]===l; }); }
+  function legsParam(dense){ var a=[]; if(V.legs.bm25&&offered('bm25')) a.push('bm25'); if(V.legs.atlas&&offered('atlas')) a.push('atlas'); if(V.legs.es&&offered('es')) a.push('es'); if(dense&&V.legs.dense&&offered('dense')) a.push('dense'); return a.join(','); }
   function search(query){ if(!A&&!search._waited){ search._waited=1; atlasLoad().then(function(){ paintTrail(); search(query); },function(){ search(query); }); return; }
     inflight.forEach(function(c){ try{ c.abort(); }catch(e){} }); inflight=[]; lastQuery=query;
     var mine=++seq, env=null, wp=null, t0=Date.now(), base=RS+'/search?k=30&corpus='+V.corpus+'&q='+encodeURIComponent(query);
-    meter(.15,false,'raging through the corpus…');
+    meter(.15,false,V.agent?'the agent is raging through the corpus…':'raging through the corpus…');
+    if(V.agent&&SVC.agent&&RS){ fetch(base+'&legs='+legsParam(true)+'&mode=agent',sig()).then(function(r){ return r.ok?r.json():false; },function(){ return false; }).then(function(j){ env=j; render(env,null,mine,query); if(j&&j.agent&&mine===seq) paintAgent(j.agent); }); return; }
     if(V.legs.wp) fetch('/wp-json/wp/v2/search?per_page=10&search='+encodeURIComponent(query),sig()).then(function(r){ return r.ok?r.json():[]; }).then(function(j){ wp=j.map(function(x){ return {id:x.id,title:x.title,url:x.url}; }); wp.ms=Date.now()-t0; },function(){ wp=[]; }).then(function(){ render(env,wp,mine,query); });
     var fast=legsParam(false);
     var first=(RS&&fast?fetch(base+'&legs='+fast,sig()).then(function(r){ return r.ok?r.json():false; },function(){ return false; }):Promise.resolve(null));
@@ -429,6 +466,12 @@
       if(RS&&V.legs.dense&&mine===seq){ var all=legsParam(true), tries=0;
         (function ask(){ fetch(base+'&legs='+all+'&wait=20000',sig()).then(function(r){ return r.ok?r.json():null; },function(){ return null; }).then(function(j2){ if(!j2||mine!==seq) return; env=j2; render(env,wp,mine,query);
           var d=j2.legs&&j2.legs.dense; if(d&&!d.ok&&/^pending/.test(d.error||'')&&++tries<3) setTimeout(ask,1500); }); })(); } }); }
+  // the agent's answer and how it got there, above the results: text only, never markup from the service
+  function paintAgent(a){ var steps=(a.steps||[]).map(function(s){ return s.step==='route'?'route → '+(s.topics||[]).map(corpusLabel).join(', '):s.step==='widen'?'widen → '+(s.queries||[]).join(' | '):s.step==='retrieve'?'retrieve → '+s.results+' joined by rank':s.step==='answer'?(s.ok?'answer':'answer: '+(s.error||'none')):s.step; });
+    var kids=[h('div',{'class':'ri-t',text:a.answer?'agent':'agent · retrieval only'})];
+    if(a.answer) kids.push(h('div',{'class':'ri-s ri-answer',text:a.answer}));
+    kids.push(h('div',{'class':'ri-m',text:steps.join('  ·  ')}));
+    var li=h('li',{'class':'ri-agent'},[h('div',{'class':'ri-card'},kids)]); list.insertBefore(li,list.firstChild); }
   function rerun(){ var v=q.value.trim(); if(v.charAt(0)===':') return; if(v.length<2){ seq++; clear(list); clear(legsEl); meter(0,false,v?'keep going…':''); return; } search(v); }
   /* ── commands in the field: the variables, typed (browseML's field takes commands the same way) ── */
   var hist=[], hi=-1;
@@ -437,7 +480,7 @@
     if(c==='legs'){ var want={}, map={words:'bm25',bm25:'bm25',meaning:'dense',dense:'dense',atlas:'atlas',wordpress:'wp',wp:'wp'}; p.forEach(function(w){ if(map[w]) want[map[w]]=true; });
       if(!Object.keys(want).length){ say('legs: words meaning atlas wordpress (now: '+LEGS.filter(function(L){ return V.legs[L[0]]; }).map(function(L){ return L[1]; }).join(' ')+')'); return; }
       LEGS.forEach(function(L){ V.legs[L[0]]=!!want[L[0]]; }); say('legs → '+LEGS.filter(function(L){ return V.legs[L[0]]; }).map(function(L){ return L[1]; }).join(' ')); }
-    else if(c==='corpus'){ var m={articles:'articles',self:'self',rage:'self',own:'self',deltaverse:'deltaverse',dv:'deltaverse',all:'all',both:'all'}[p[0]]; if(!m){ say('corpus: articles · self · deltaverse · all'); return; } V.corpus=m; V.corpusPicked=true; say('corpus → '+m); }
+    else if(c==='corpus'){ var m={articles:'articles',self:'self',rage:'self',own:'self',deltaverse:'deltaverse',dv:'deltaverse',all:'all',both:'all'}[p[0]]; if(CORPORA.some(function(C){ return C[0]===p[0]; })) m=p[0]; if(!m){ say('corpus: '+CORPORA.map(function(C){ return C[0]; }).join(' · ')); return; } V.corpus=m; V.corpusPicked=true; say('corpus → '+m); }
     else if(c==='k'){ var n=parseInt(p[0],10); if(!(n>=1&&n<=30)){ say('k: 1..30'); return; } V.k=n; say('k → '+n); }
     else if(c==='spawn'){ spawn(); return; }
     else if(c==='clear'){ clearAll(); return; }

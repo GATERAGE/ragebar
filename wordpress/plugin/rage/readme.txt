@@ -4,7 +4,7 @@ Tags: search, semantic search, vector search, bm25, menu
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.2
-Stable tag: 1.5.7
+Stable tag: 1.5.8
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -60,6 +60,9 @@ Codephreak's ultimate-input-field (as browseML uses it):
 If your site already runs the rage menu as a Custom HTML widget, the menu loads once whichever is present.
 
 == Changelog ==
+
+= 1.5.8 =
+* The immersive field 1.4.4: while the 👂 microphone is on, its sound is announced as `dv:sound` (level, peak, four bands) about 30 times a second, so a DeltaVerse substrate behind the field answers the voice. Numbers only; the sound stays in the browser.
 
 = 1.5.7 =
 * The field keeps ragesearch's share (fusion.share, corpus all): after fusing its own legs it still shows each smaller corpus's best matches (DeltaVerse, RAGE's own) in the top k, instead of cutting at k blind.

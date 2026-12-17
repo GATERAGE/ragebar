@@ -197,6 +197,10 @@ is embedded) says `pending` and folds in when it lands.
   a 3px border (`--ri-edge`, `--ri-edge-rgb`) with a dark ring (`--ri-ring-rgb`) and a hairline outside it. The border's
   contrast on the panel went from 1.6:1 to 6.6:1. The bar at rest (`#ragebar-input`, `#head-search-input`) is styled the
   same. Colours only: no behaviour changed.
+- **The microphone moves the ground** (1.4.4): while 👂 is on, the field announces the sound as `dv:sound`
+  `{level, peak, bands[4], active}` about 30 times a second (numbers only; the sound stays in the browser). DeltaVerse's
+  RAGE substrate (deltaverse.pythai.net/rage) answers it: the star field breathes with the bass, each retrieval arm
+  glows with its band, a ring opens at the centre with the voice, and loud peaks throw sparks.
 
 `wordpress/ragebar-atlas-widget.html` (v2.0.0, the atlas docked into the page) is a design that was never deployed.
 

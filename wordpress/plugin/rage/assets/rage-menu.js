@@ -1,4 +1,4 @@
-/* rage-menu (RAGE plugin 1.5.7) — built from GATERAGE/ragebar wordpress/rage-menu-widget.html by tools/build-plugin.mjs. Edit the widget, not this file. */
+/* rage-menu (RAGE plugin 1.5.8) — built from GATERAGE/ragebar wordpress/rage-menu-widget.html by tools/build-plugin.mjs. Edit the widget, not this file. */
 (function(){
   if(window.__ragemap) return; window.__ragemap=1;
   var ATLAS='https://deltaverse.pythai.net/audio/atlas.json';
@@ -55,8 +55,8 @@
   function sizeCv(){ var d=Math.min(window.devicePixelRatio||1,2); cv.width=head.clientWidth*d; cv.height=head.clientHeight*d; }
   function spark(n,amber){ if(reduce) return; for(var i=0;i<n;i++) sparks.push({x:Math.random()*cv.width,y:cv.height*(0.5+Math.random()*0.5),vx:(Math.random()-0.5)*2.2,vy:-(0.4+Math.random()*1.8),l:1,a:amber}); heat=Math.min(1,heat+n/40); if(!raf) raf=requestAnimationFrame(draw); }
   function draw(){ raf=0; if(!cv.width) return; ctx.clearRect(0,0,cv.width,cv.height); heat*=0.97;
-    var g=ctx.createLinearGradient(0,cv.height,0,0); g.addColorStop(0,'rgba(61,220,132,'+(heat*0.16).toFixed(3)+')'); g.addColorStop(1,'rgba(61,220,132,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height);
-    for(var i=sparks.length-1;i>=0;i--){ var s=sparks[i]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.02; s.l-=0.025; if(s.l<=0){ sparks.splice(i,1); continue; } ctx.globalAlpha=s.l*0.85; ctx.fillStyle=s.a?'#ffb340':'#3ddc84'; ctx.fillRect(s.x,s.y,2,2); }
+    var g=ctx.createLinearGradient(0,cv.height,0,0); g.addColorStop(0,'rgba(69,240,166,'+(heat*0.16).toFixed(3)+')'); g.addColorStop(1,'rgba(69,240,166,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height);
+    for(var i=sparks.length-1;i>=0;i--){ var s=sparks[i]; s.x+=s.vx; s.y+=s.vy; s.vy+=0.02; s.l-=0.025; if(s.l<=0){ sparks.splice(i,1); continue; } ctx.globalAlpha=s.l*0.85; ctx.fillStyle=s.a?'#ffc857':'#45f0a6'; ctx.fillRect(s.x,s.y,2,2); }
     ctx.globalAlpha=1; if(sparks.length||heat>0.01) raf=requestAnimationFrame(draw); }
   /* ── open / close ── */
   var isOpen=false;
@@ -108,7 +108,7 @@
   function complexity(){ var n=Object.keys(seen).length, t=Object.keys(collected).length; return {n:n,t:t,v:Math.min(1,(n*0.6+t*0.4)/40)}; }
   function paintTravel(){
     if(mode==='ragebar'&&lastRage) paintRageMeter();
-    else { var c=complexity(); bar.classList.remove('rm-red'); bar.style.width=Math.round(c.v*100)+'%'; bar.style.background=c.v>0.8?'#ffb340':'#3ddc84';
+    else { var c=complexity(); bar.classList.remove('rm-red'); bar.style.width=Math.round(c.v*100)+'%'; bar.style.background=c.v>0.8?'#ffc857':'#45f0a6';
       meterTxt.textContent=c.n+' nodes · '+c.t+' tags collected'; }
     clear(trailEl); var last=trail.slice(-7);
     last.forEach(function(s,i){ if(i) trailEl.appendChild(h('span',{'class':'rm-sep',text:'›'}));

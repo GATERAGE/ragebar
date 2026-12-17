@@ -15,6 +15,8 @@
      adds a leg: what that persona holds (beliefs, skills, exchanges, each with its source) searched by BM25 here
      and fused with the rest. Every answer is announced on document as 'dv:rage' {query, legs, results} (the
      DeltaVerse event contract), which rage-substrate.js draws.
+     While 👂 is on, the microphone's sound is announced as 'dv:sound' {level, peak, bands[4], active} about 30 times
+     a second (and once {active:false} when it goes off), so the substrate behind the field answers the voice.
      DEVICES, each a button in the row and a control panel: 👁 turns the camera on and opens the camera.control.panel
      (preview, camera choice, mirror, and ollywoo's faicey face toolkit — presence, distance, head pose, expression —
      loaded from deltaverse.pythai.net on request); 👂 turns the microphone on and opens the audio.control.panel
@@ -175,7 +177,7 @@ a.ri-act{color:var(--ri-g)!important;text-decoration:none!important}
 <script id="ragebar-immersive-js">
 (function(){
   if(window.__ragebarImmersive) return; window.__ragebarImmersive=1; window.__ragebar=1;
-  var VERSION='1.4.3', cfg=window.RAGEBAR||{}, RS=typeof cfg.search==='string'?cfg.search.replace(/\/+$/,''):'https://deltaverse.pythai.net/ragesearch';
+  var VERSION='1.4.4', cfg=window.RAGEBAR||{}, RS=typeof cfg.search==='string'?cfg.search.replace(/\/+$/,''):'https://deltaverse.pythai.net/ragesearch';
   // 1.4.1: RAGEBAR.sealed=true: the field reaches no host but its own page's origin and its own service. Off are
   // every remote import (faicey, faice, three.js, voaicey), the DeltaVerse count and checks, LUVping, the built-in
   // personas fetched from GitHub, the atlas, WordPress, and the browser's dictation (Chrome sends the audio to Google).
@@ -355,7 +357,7 @@ a.ri-act{color:var(--ri-g)!important;text-decoration:none!important}
   // the microphone
   var mic={stream:null,ctx:null,an:null,raf:0,rec:null,voice:null,dev:''}, micRead=h('div',{'class':'ri-diag'}), scope=h('canvas',{'class':'ri-scope','aria-hidden':'true'});
   var Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-  function micOff(){ if(mic.raf) cancelAnimationFrame(mic.raf); mic.raf=0; if(mic.rec){ try{ mic.rec.stop(); }catch(e){} mic.rec=null; } if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); }); mic.stream=null;
+  function micOff(){ if(mic.raf) cancelAnimationFrame(mic.raf); mic.raf=0; if(mic.stream) soundOut({level:0,peak:0,bands:[0,0,0,0],active:false}); if(mic.rec){ try{ mic.rec.stop(); }catch(e){} mic.rec=null; } if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); }); mic.stream=null;
     if(mic.ctx){ try{ mic.ctx.close(); }catch(e){} mic.ctx=null; } earBtn.classList.remove('ri-live'); audPanel.classList.remove('ri-show'); fz.ears=false; faceDevices(); say('microphone off'); }
   function micOn(dev,quiet){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ say('this browser offers no microphone here'); return; }
     if(mic.stream) mic.stream.getTracks().forEach(function(t){ t.stop(); });
@@ -363,9 +365,17 @@ a.ri-act{color:var(--ri-g)!important;text-decoration:none!important}
       try{ var AC=window.AudioContext||window.webkitAudioContext; if(mic.ctx) mic.ctx.close(); mic.ctx=new AC(); mic.an=mic.ctx.createAnalyser(); mic.an.fftSize=1024; mic.ctx.createMediaStreamSource(st).connect(mic.an); }catch(e){ mic.an=null; }
       paintAud(); if(!quiet) audPanel.classList.add('ri-show'); drawScope(); faceDevices(); if(fz.ears) say("Jaimla's ears are the microphone"); }).catch(function(e){ say('the microphone did not open: '+(e.name||e.message||e)); }); }
   function drawScope(){ if(mic.raf) cancelAnimationFrame(mic.raf); var c=scope.getContext&&scope.getContext('2d'); if(!c||!mic.an) return; var buf=new Uint8Array(mic.an.fftSize);
-    (function loop(){ mic.raf=requestAnimationFrame(loop); var w=scope.width=scope.clientWidth||300, hh=scope.height=56; mic.an.getByteTimeDomainData(buf); var peak=0;
-      c.clearRect(0,0,w,hh); c.strokeStyle='#45f0a6'; c.lineWidth=1.5; c.beginPath(); for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; peak=Math.max(peak,Math.abs(v)); var x=i/buf.length*w, y=hh/2+v*hh/2; if(i) c.lineTo(x,y); else c.moveTo(x,y); } c.stroke();
-      if(peak>.2) spark(1); })(); }
+    // 1.4.4: the sound is announced on document as 'dv:sound' {level, peak, bands[4], active, source} about 30 times a
+    // second, so a DeltaVerse substrate behind the field can answer it (the shape of DVDirector's voaice senses:
+    // level is the RMS, bands are 20-250 Hz, 250-2k, 2k-6k, 6k-16k, each 0..1). Numbers only: the sound never leaves.
+    var fbuf=new Uint8Array(mic.an.frequencyBinCount), hz=(mic.ctx&&mic.ctx.sampleRate||48000)/mic.an.fftSize, fr=0,
+        edges=[20,250,2000,6000,16000].map(function(x){ return Math.max(1,Math.min(fbuf.length,Math.round(x/hz))); });
+    (function loop(){ mic.raf=requestAnimationFrame(loop); var w=scope.width=scope.clientWidth||300, hh=scope.height=56; mic.an.getByteTimeDomainData(buf); var peak=0, sq=0;
+      c.clearRect(0,0,w,hh); c.strokeStyle='#45f0a6'; c.lineWidth=1.5; c.beginPath(); for(var i=0;i<buf.length;i++){ var v=(buf[i]-128)/128; sq+=v*v; peak=Math.max(peak,Math.abs(v)); var x=i/buf.length*w, y=hh/2+v*hh/2; if(i) c.lineTo(x,y); else c.moveTo(x,y); } c.stroke();
+      if(peak>.2) spark(1);
+      if(++fr%2) return; mic.an.getByteFrequencyData(fbuf); var bands=[0,1,2,3].map(function(b){ var a=edges[b], z=Math.max(a+1,edges[b+1]), t=0; for(var k=a;k<z;k++) t+=fbuf[k]; return Math.round(t/(z-a)/255*1000)/1000; });
+      soundOut({level:Math.min(1,Math.round(Math.sqrt(sq/buf.length)*3.5*1000)/1000),peak:Math.round(peak*1000)/1000,bands:bands,active:true}); })(); }
+  function soundOut(d){ d.source='ragebar'; try{ document.dispatchEvent(new CustomEvent('dv:sound',{detail:d})); }catch(e){} }
   function paintAud(){ clear(audPanel); var t=mic.stream&&mic.stream.getAudioTracks()[0], st=t&&t.getSettings?t.getSettings():{};
     audPanel.appendChild(h('h4',{text:'audio.control.panel'})); audPanel.appendChild(scope);
     audPanel.appendChild(h('div',{'class':'ri-acts'},[devSelect('audioinput',mic.dev,micOn),
