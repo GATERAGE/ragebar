@@ -1,10 +1,10 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-17T22:07:02.351Z",
+  "checkedAt": "2026-12-18T05:25:35.380Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"6c6bbafe09f8bbcda582aa9b735bcb39\"",
-    "generatedAt": "2026-12-17T15:05:29.940Z",
+    "etag": "W/\"791d99926bd1756e5c0b0f067b28a051\"",
+    "generatedAt": "2026-12-18T00:30:11.725Z",
     "sourceLastUpdated": "December 16, 2026",
     "totalModels": 1203,
     "rankedModels": 224,
@@ -90,7 +90,7 @@
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
           "downloads": 40107,
-          "likes": 827
+          "likes": 826
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -101,42 +101,14 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-16T21:04:57.803Z",
+          "ts": "2026-12-18T05:25:35.380Z",
           "slug": "mimo-v2-6-pro",
-          "field": "overallRank",
-          "from": 50,
-          "to": 52
-        },
-        {
-          "ts": "2026-12-16T21:04:57.803Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "openRank",
-          "from": 11,
-          "to": 13
-        },
-        {
-          "ts": "2026-12-16T21:04:57.803Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.coding",
-          "from": 37,
-          "to": 38
-        },
-        {
-          "ts": "2026-12-16T21:04:57.803Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.agentic.gertLabs",
-          "from": 57.82,
-          "to": 57.63
-        },
-        {
-          "ts": "2026-12-16T21:04:57.803Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.external.stealthMark",
-          "from": 45.8,
-          "to": 45.1
+          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
+          "from": 827,
+          "to": 826
         }
       ],
-      "changedAt": "2026-12-16T21:04:57.803Z"
+      "changedAt": "2026-12-18T05:25:35.380Z"
     }
   ]
 }
