@@ -1,11 +1,11 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-20T05:02:59.239Z",
+  "checkedAt": "2026-12-20T12:19:48.982Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"786df6b2961752d0a5b985134355bbaf\"",
-    "generatedAt": "2026-12-20T03:48:14.845Z",
-    "sourceLastUpdated": "December 19, 2026",
+    "etag": "W/\"c906aa4af48ca05eb084e705532fab36\"",
+    "generatedAt": "2026-12-20T07:56:22.443Z",
+    "sourceLastUpdated": "December 20, 2026",
     "totalModels": 1216,
     "rankedModels": 225,
     "attribution": "Data from BenchLM.ai",
@@ -23,8 +23,8 @@
       "evidenceStatus": "supported",
       "displayScore": 62.8,
       "interval90": [
-        55.19,
-        70.49
+        55.13,
+        70.45
       ],
       "overallRank": 53,
       "openRank": 13,
@@ -36,12 +36,12 @@
       },
       "categoryRanks": {
         "agentic": 35,
-        "coding": 38,
+        "coding": 39,
         "reasoning": 68,
         "multimodalGrounded": 44
       },
       "benchmarks": {
-        "agentic.gertLabs": 57.64,
+        "agentic.gertLabs": 57.4,
         "agentic.terminalBench41": 27,
         "agentic.gdpvalAa": 1673,
         "agentic.toolathlonVerified": 76.9,
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 35184,
+          "downloads": 34372,
           "likes": 827
         },
         {
@@ -101,14 +101,21 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-20T05:02:59.239Z",
+          "ts": "2026-12-20T12:19:48.982Z",
           "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 826,
-          "to": 827
+          "field": "categoryRanks.coding",
+          "from": 38,
+          "to": 39
+        },
+        {
+          "ts": "2026-12-20T12:19:48.982Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.agentic.gertLabs",
+          "from": 57.64,
+          "to": 57.4
         }
       ],
-      "changedAt": "2026-12-20T05:02:59.239Z"
+      "changedAt": "2026-12-20T12:19:48.982Z"
     }
   ]
 }
