@@ -1,13 +1,13 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-22T00:37:41.615Z",
+  "checkedAt": "2026-12-22T14:03:16.509Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"6d8468594c4b32f0233e8404c40b8b8d\"",
-    "generatedAt": "2026-12-21T22:32:40.301Z",
-    "sourceLastUpdated": "December 21, 2026",
-    "totalModels": 1227,
-    "rankedModels": 225,
+    "etag": "W/\"e5c6a3f9fc4ba5ec7bf0639a2bd2ca8b\"",
+    "generatedAt": "2026-12-22T08:29:50.069Z",
+    "sourceLastUpdated": "December 22, 2026",
+    "totalModels": 1228,
+    "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
@@ -24,13 +24,13 @@
       "displayScore": 62.8,
       "interval90": [
         55.12,
-        70.44
+        70.46
       ],
       "overallRank": 53,
       "openRank": 13,
       "categoryScores": {
         "agentic": 78.7,
-        "coding": 65.2,
+        "coding": 68.9,
         "reasoning": 81.6,
         "knowledge": 53.6
       },
@@ -41,7 +41,7 @@
         "multimodalGrounded": 44
       },
       "benchmarks": {
-        "agentic.gertLabs": 57.4,
+        "agentic.gertLabs": 56.95,
         "agentic.terminalBench41": 27,
         "agentic.gdpvalAa": 1673,
         "agentic.toolathlonVerified": 76.9,
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 34667,
+          "downloads": 34947,
           "likes": 827
         },
         {
@@ -101,14 +101,21 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-22T00:37:41.615Z",
+          "ts": "2026-12-22T14:03:16.509Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.reasoning",
-          "from": 68,
-          "to": 69
+          "field": "categoryScores.coding",
+          "from": 65.2,
+          "to": 68.9
+        },
+        {
+          "ts": "2026-12-22T14:03:16.509Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.agentic.gertLabs",
+          "from": 57.4,
+          "to": 56.95
         }
       ],
-      "changedAt": "2026-12-22T00:37:41.615Z"
+      "changedAt": "2026-12-22T14:03:16.509Z"
     }
   ]
 }
