@@ -1,11 +1,11 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-23T06:02:24.074Z",
+  "checkedAt": "2026-12-23T13:50:49.378Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"a1e3d53d0fddde1fbd916161e4c9348b\"",
-    "generatedAt": "2026-12-23T01:47:54.531Z",
-    "sourceLastUpdated": "December 22, 2026",
+    "etag": "W/\"b30730c7deef34ec375cb5fcf8f3d547\"",
+    "generatedAt": "2026-12-23T13:12:37.937Z",
+    "sourceLastUpdated": "December 23, 2026",
     "totalModels": 1229,
     "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
@@ -23,8 +23,8 @@
       "evidenceStatus": "supported",
       "displayScore": 62.8,
       "interval90": [
-        55.12,
-        70.46
+        55.11,
+        70.45
       ],
       "overallRank": 53,
       "openRank": 13,
@@ -69,7 +69,7 @@
         "reasoning.stemBench120": 2.172,
         "reasoning.lcr": 86.3,
         "reasoning.critpt": 26.6,
-        "multimodalGrounded.designArenaWebsite": 1362,
+        "multimodalGrounded.designArenaWebsite": 1363,
         "knowledge.artificialAnalysis": 46.32,
         "knowledge.aaHle": 49.4,
         "knowledge.aaOmniscienceIndex": -4.5,
@@ -89,8 +89,8 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 34947,
-          "likes": 828
+          "downloads": 35043,
+          "likes": 829
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -101,14 +101,21 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-23T06:02:24.074Z",
+          "ts": "2026-12-23T13:50:49.378Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "benchmarks.multimodalGrounded.designArenaWebsite",
+          "from": 1362,
+          "to": 1363
+        },
+        {
+          "ts": "2026-12-23T13:50:49.378Z",
           "slug": "mimo-v2-6-pro",
           "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 827,
-          "to": 828
+          "from": 828,
+          "to": 829
         }
       ],
-      "changedAt": "2026-12-23T06:02:24.074Z"
+      "changedAt": "2026-12-23T13:50:49.378Z"
     }
   ]
 }
