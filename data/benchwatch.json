@@ -1,10 +1,10 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-24T13:55:07.719Z",
+  "checkedAt": "2026-12-24T22:56:52.290Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"4fede2dc3ead84ff7ba326858f057450\"",
-    "generatedAt": "2026-12-24T12:23:07.494Z",
+    "etag": "W/\"6ac03d5b3e44bcfdee9c88f457211823\"",
+    "generatedAt": "2026-12-24T16:31:54.142Z",
     "sourceLastUpdated": "December 24, 2026",
     "totalModels": 1230,
     "rankedModels": 226,
@@ -21,10 +21,10 @@
       "releaseDate": "2026-09-22",
       "sourceType": "Open Weight",
       "evidenceStatus": "supported",
-      "displayScore": 62.8,
+      "displayScore": 62.7,
       "interval90": [
-        55.15,
-        70.47
+        55.11,
+        70.37
       ],
       "overallRank": 53,
       "openRank": 14,
@@ -38,7 +38,7 @@
         "agentic": 36,
         "coding": 39,
         "reasoning": 69,
-        "multimodalGrounded": 44
+        "multimodalGrounded": 46
       },
       "benchmarks": {
         "agentic.gertLabs": 56.95,
@@ -90,7 +90,7 @@
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
           "downloads": 36033,
-          "likes": 828
+          "likes": 826
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -101,21 +101,28 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-24T13:55:07.719Z",
+          "ts": "2026-12-24T22:56:52.290Z",
           "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.agentic",
-          "from": 35,
-          "to": 36
+          "field": "displayScore",
+          "from": 62.8,
+          "to": 62.7
         },
         {
-          "ts": "2026-12-24T13:55:07.719Z",
+          "ts": "2026-12-24T22:56:52.290Z",
           "slug": "mimo-v2-6-pro",
-          "field": "benchmarks.multimodalGrounded.designArenaWebsite",
-          "from": 1363,
-          "to": 1362
+          "field": "categoryRanks.multimodalGrounded",
+          "from": 44,
+          "to": 46
+        },
+        {
+          "ts": "2026-12-24T22:56:52.290Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
+          "from": 828,
+          "to": 826
         }
       ],
-      "changedAt": "2026-12-24T13:55:07.719Z"
+      "changedAt": "2026-12-24T22:56:52.290Z"
     }
   ]
 }
