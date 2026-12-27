@@ -1,11 +1,11 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-27T05:47:23.582Z",
+  "checkedAt": "2026-12-27T13:20:23.716Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"be5938bc968fe22cfcded1c30fdd9360\"",
-    "generatedAt": "2026-12-27T02:11:16.365Z",
-    "sourceLastUpdated": "December 26, 2026",
+    "etag": "W/\"d9d88f7deae32a9453a5c025d109ac96\"",
+    "generatedAt": "2026-12-27T07:31:37.899Z",
+    "sourceLastUpdated": "December 27, 2026",
     "totalModels": 1232,
     "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
@@ -69,7 +69,7 @@
         "reasoning.stemBench120": 2.172,
         "reasoning.lcr": 86.3,
         "reasoning.critpt": 26.6,
-        "multimodalGrounded.designArenaWebsite": 1362,
+        "multimodalGrounded.designArenaWebsite": 1363,
         "knowledge.artificialAnalysis": 46.32,
         "knowledge.aaHle": 49.4,
         "knowledge.aaOmniscienceIndex": -4.5,
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 35677,
+          "downloads": 33846,
           "likes": 826
         },
         {
@@ -101,28 +101,14 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-24T22:56:52.290Z",
+          "ts": "2026-12-27T13:20:23.716Z",
           "slug": "mimo-v2-6-pro",
-          "field": "displayScore",
-          "from": 62.8,
-          "to": 62.7
-        },
-        {
-          "ts": "2026-12-24T22:56:52.290Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "categoryRanks.multimodalGrounded",
-          "from": 44,
-          "to": 46
-        },
-        {
-          "ts": "2026-12-24T22:56:52.290Z",
-          "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 828,
-          "to": 826
+          "field": "benchmarks.multimodalGrounded.designArenaWebsite",
+          "from": 1362,
+          "to": 1363
         }
       ],
-      "changedAt": "2026-12-24T22:56:52.290Z"
+      "changedAt": "2026-12-27T13:20:23.716Z"
     }
   ]
 }

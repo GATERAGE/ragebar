@@ -383,3 +383,4 @@
 {"ts":"2026-12-24T22:56:52.290Z","slug":"mimo-v2-6-pro","field":"displayScore","from":62.8,"to":62.7}
 {"ts":"2026-12-24T22:56:52.290Z","slug":"mimo-v2-6-pro","field":"categoryRanks.multimodalGrounded","from":44,"to":46}
 {"ts":"2026-12-24T22:56:52.290Z","slug":"mimo-v2-6-pro","field":"hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes","from":828,"to":826}
+{"ts":"2026-12-27T13:20:23.716Z","slug":"mimo-v2-6-pro","field":"benchmarks.multimodalGrounded.designArenaWebsite","from":1362,"to":1363}
