@@ -1,12 +1,12 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-27T22:17:45.672Z",
+  "checkedAt": "2026-12-28T06:38:46.941Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"7ef34d4cff7e0ec75a506d81da27f750\"",
-    "generatedAt": "2026-12-27T16:37:16.160Z",
-    "sourceLastUpdated": "December 27, 2026",
-    "totalModels": 1239,
+    "etag": "W/\"941d8d5a739d97d440fe66f0160046c0\"",
+    "generatedAt": "2026-12-28T06:03:30.989Z",
+    "sourceLastUpdated": "December 28, 2026",
+    "totalModels": 1241,
     "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
     "license": "CC BY-NC 4.0",
@@ -21,10 +21,10 @@
       "releaseDate": "2026-09-22",
       "sourceType": "Open Weight",
       "evidenceStatus": "supported",
-      "displayScore": 62.7,
+      "displayScore": 62.8,
       "interval90": [
         55.11,
-        70.37
+        70.47
       ],
       "overallRank": 53,
       "openRank": 14,
@@ -90,7 +90,7 @@
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
           "downloads": 33846,
-          "likes": 827
+          "likes": 826
         },
         {
           "id": "Gregory-L/MiMo-V2.6-Pro-RL",
@@ -101,14 +101,21 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-27T22:17:45.672Z",
+          "ts": "2026-12-28T06:38:46.941Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "displayScore",
+          "from": 62.7,
+          "to": 62.8
+        },
+        {
+          "ts": "2026-12-28T06:38:46.941Z",
           "slug": "mimo-v2-6-pro",
           "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 826,
-          "to": 827
+          "from": 827,
+          "to": 826
         }
       ],
-      "changedAt": "2026-12-27T22:17:45.672Z"
+      "changedAt": "2026-12-28T06:38:46.941Z"
     }
   ]
 }
