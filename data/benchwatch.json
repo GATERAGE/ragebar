@@ -1,11 +1,11 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-29T07:10:16.687Z",
+  "checkedAt": "2026-12-29T19:58:40.870Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"d2abf1ad0da9398f60e658db32b45f1d\"",
-    "generatedAt": "2026-12-29T03:39:12.704Z",
-    "sourceLastUpdated": "December 28, 2026",
+    "etag": "W/\"049166e3c67b834becc8ce042baf12c4\"",
+    "generatedAt": "2026-12-29T18:36:02.717Z",
+    "sourceLastUpdated": "December 29, 2026",
     "totalModels": 1242,
     "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
@@ -21,22 +21,22 @@
       "releaseDate": "2026-09-22",
       "sourceType": "Open Weight",
       "evidenceStatus": "supported",
-      "displayScore": 62.8,
+      "displayScore": 62.7,
       "interval90": [
-        55.11,
-        70.47
+        55.01,
+        70.37
       ],
       "overallRank": 53,
       "openRank": 14,
       "categoryScores": {
         "agentic": 78.7,
-        "coding": 68.9,
+        "coding": 69,
         "reasoning": 81.6,
         "knowledge": 53.6
       },
       "categoryRanks": {
         "agentic": 36,
-        "coding": 39,
+        "coding": 40,
         "reasoning": 69,
         "multimodalGrounded": 46
       },
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 32901,
+          "downloads": 32868,
           "likes": 828
         },
         {
@@ -101,14 +101,28 @@
       ],
       "changes": [
         {
-          "ts": "2026-12-28T22:29:31.434Z",
+          "ts": "2026-12-29T19:58:40.870Z",
           "slug": "mimo-v2-6-pro",
-          "field": "hf.XiaomiMiMo/MiMo-V2.6-Pro-RL.likes",
-          "from": 826,
-          "to": 828
+          "field": "displayScore",
+          "from": 62.8,
+          "to": 62.7
+        },
+        {
+          "ts": "2026-12-29T19:58:40.870Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "categoryScores.coding",
+          "from": 68.9,
+          "to": 69
+        },
+        {
+          "ts": "2026-12-29T19:58:40.870Z",
+          "slug": "mimo-v2-6-pro",
+          "field": "categoryRanks.coding",
+          "from": 39,
+          "to": 40
         }
       ],
-      "changedAt": "2026-12-28T22:29:31.434Z"
+      "changedAt": "2026-12-29T19:58:40.870Z"
     }
   ]
 }
