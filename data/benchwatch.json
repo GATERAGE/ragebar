@@ -1,11 +1,11 @@
 {
   "schema": "ragebar.benchwatch/1",
-  "checkedAt": "2026-12-29T19:58:40.870Z",
+  "checkedAt": "2026-12-30T23:22:56.279Z",
   "source": {
     "url": "https://benchlm.ai/data/models.json",
-    "etag": "W/\"049166e3c67b834becc8ce042baf12c4\"",
-    "generatedAt": "2026-12-29T18:36:02.717Z",
-    "sourceLastUpdated": "December 29, 2026",
+    "etag": "W/\"3e7c7eadd2ddd867f27ca8aaf7ed3bd9\"",
+    "generatedAt": "2026-12-30T20:47:44.969Z",
+    "sourceLastUpdated": "December 30, 2026",
     "totalModels": 1242,
     "rankedModels": 226,
     "attribution": "Data from BenchLM.ai",
@@ -23,8 +23,8 @@
       "evidenceStatus": "supported",
       "displayScore": 62.7,
       "interval90": [
-        55.01,
-        70.37
+        55.04,
+        70.4
       ],
       "overallRank": 53,
       "openRank": 14,
@@ -89,7 +89,7 @@
           "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
           "sha": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
           "lastModified": "2026-11-27T12:01:42.000Z",
-          "downloads": 32868,
+          "downloads": 32705,
           "likes": 828
         },
         {
